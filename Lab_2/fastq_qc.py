@@ -34,6 +34,9 @@ def main(path):
             total_qbases += len(qual) #incremented total_qbases with the length of quality
     print(f"Number of reads: {n}")
     # TODO: print "mean read length: X" with X = total_len / n, one decimal
+    X = total_len / n 
+    rounded_X = round(X, 1)
+    print(f"mean read length: {X}")
     # TODO: print "mean quality (Phred): X" with X = total_qual / total_qbases, two decimals
 
 
