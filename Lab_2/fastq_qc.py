@@ -28,7 +28,8 @@ def main(path):
 
             # TODO: add the sum of Phred scores of qual to total_qual
             #       (a Phred score is ord(char) - 33)
-            
+            total_qual += sum(ord(char) - 33 for char in qual)
+                        
             # TODO: add len(qual) to total_qbases
         
     print(f"Number of reads: {n}")
