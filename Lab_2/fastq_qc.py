@@ -22,12 +22,13 @@ def main(path):
             qual = fh.readline().strip()
             # TODO: increment n (one record was read)
             n += 1 # adding 1 to n every time a record is read
-            print(f"New header ({n}): {header}")
+
             # TODO: add len(seq) to total_len
+            total_len += len(seq) #adding the length of each sequence to var called total_len
 
             # TODO: add the sum of Phred scores of qual to total_qual
             #       (a Phred score is ord(char) - 33)
-
+            
             # TODO: add len(qual) to total_qbases
         
     print(f"Number of reads: {n}")
