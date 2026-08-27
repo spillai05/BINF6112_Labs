@@ -32,13 +32,16 @@ def main(path):
                         
             # TODO: add len(qual) to total_qbases
             total_qbases += len(qual) #incremented total_qbases with the length of quality
-    print(f"Number of reads: {n}")
+    print(f"reads: {n}")
     # TODO: print "mean read length: X" with X = total_len / n, one decimal
-    X = total_len / n 
-    rounded_X = round(X, 1)
-    print(f"mean read length: {X}")
-    # TODO: print "mean quality (Phred): X" with X = total_qual / total_qbases, two decimals
+    X = total_len / n #computed mean read length
+    rounded_X = round(X, 1) #rounded mean read length by 1 decimal place
+    print(f"mean read length: {rounded_X}") #printed using f string
 
+    # TODO: print "mean quality (Phred): X" with X = total_qual / total_qbases, two decimals
+    Y = total_qual / total_qbases #computed mean quality
+    rounded_Y = round(Y, 2) #rounded mean read length by 2 decimal places
+    print(f"mean quality (Phred): {rounded_Y}") #printed using f string
 
 if __name__ == "__main__":
     main(sys.argv[1])
