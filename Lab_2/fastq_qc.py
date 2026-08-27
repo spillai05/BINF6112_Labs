@@ -28,10 +28,10 @@ def main(path):
 
             # TODO: add the sum of Phred scores of qual to total_qual
             #       (a Phred score is ord(char) - 33)
-            total_qual += sum(ord(char) - 33 for char in qual)
+            total_qual += sum(ord(char) - 33 for char in qual) #added phred score calculation for each character quality and summed them
                         
             # TODO: add len(qual) to total_qbases
-        
+            total_qbases += len(qual) #incremented total_qbases with the length of quality
     print(f"Number of reads: {n}")
     # TODO: print "mean read length: X" with X = total_len / n, one decimal
     # TODO: print "mean quality (Phred): X" with X = total_qual / total_qbases, two decimals
