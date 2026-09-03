@@ -28,7 +28,8 @@ def main(path):
             # TODO: add 1 to counts for that feature type
             counts[feature_type] += 1
     # TODO: for each feature type in sorted(counts), print "type<TAB>count"
-
+    for feature_type in sorted(counts):
+        print(feature_type, counts[feature_type], sep='\t')
 
 if __name__ == "__main__":
     main(sys.argv[1])
