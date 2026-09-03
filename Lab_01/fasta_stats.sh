@@ -19,7 +19,7 @@ total=$(grep -v '^>' "$FILE" | tr -d '\n' | wc -c)
 
 # TODO: number of G or C bases (case-insensitive).
 #       Hint: ... | tr -cd 'GCgc' | wc -c
-gc=
+gc=$(grep -v '^>' "$FILE" | tr -cd 'GCgc' | wc -c)
 
 echo "sequences: $n"
 echo "total bases: $total"
@@ -27,3 +27,4 @@ echo "GC bases: $gc"
 echo "sequence IDs:"
 # TODO: print each sequence ID, i.e. the header lines with the leading '>' removed.
 #       Hint: grep '^>' "$FILE" | sed 's/^>//'
+grep '^>' "$FILE" | sed 's/^>//g'
