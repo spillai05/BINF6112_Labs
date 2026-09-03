@@ -23,6 +23,8 @@ def main(path):
             if line.startswith('#') or line.strip() == '':
                 continue
             # TODO: split the line on tabs and take the feature type (index 2)
+            split_line = line.rsplit().split('/t')
+            
             # TODO: add 1 to counts for that feature type
             pass
     # TODO: for each feature type in sorted(counts), print "type<TAB>count"
