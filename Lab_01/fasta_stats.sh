@@ -10,7 +10,7 @@ FILE="$1"
 
 # TODO: count the number of sequences (the header lines that start with '>').
 #       Hint: grep -c '^>' "$FILE"
-n=
+n=$(grep -c '^>' "$FILE")
 
 # TODO: total number of bases = all sequence characters, with headers removed
 #       and newlines deleted, then counted.
