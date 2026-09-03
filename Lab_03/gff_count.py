@@ -23,7 +23,7 @@ def main(path):
             if line.startswith('#') or line.strip() == '':
                 continue    #Passing the line if it contains a '#' or if the line, stripped, is blank
             # TODO: split the line on tabs and take the feature type (index 2)
-            split_line = line.rstrip().split('\t')
+            split_line = line.rstrip().split('\t') #stripping the current line in the file and splitting it into substrings by the tab spaces
             feature_type = split_line[2]
             # TODO: add 1 to counts for that feature type
             counts[feature_type] += 1
