@@ -38,9 +38,8 @@ def main(path):
     print(f"mean read length: {mean_len:.1f}") #printed using f string
 
     # TODO: print "mean quality (Phred): X" with X = total_qual / total_qbases, two decimals
-    Y = total_qual / total_qbases #computed mean quality
-    rounded_Y = round(Y, 2) #rounded mean read length by 2 decimal places
-    print(f"mean quality (Phred): {rounded_Y}") #printed using f string
+    mean_qual = total_qual / total_qbases #computed mean quality
+    print(f"mean quality (Phred): {mean_qual:.2f}") #printed using f string
 
 if __name__ == "__main__":
     main(sys.argv[1])
