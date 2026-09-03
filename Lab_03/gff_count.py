@@ -20,6 +20,8 @@ def main(path):
     with open(path) as fh:
         for line in fh:
             # TODO: skip comment lines (start with '#') and blank lines
+            if line.startswith('#') or line.strip() == '':
+                continue
             # TODO: split the line on tabs and take the feature type (index 2)
             # TODO: add 1 to counts for that feature type
             pass
