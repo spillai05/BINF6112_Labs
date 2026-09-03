@@ -24,7 +24,7 @@ def main(path):
                 continue
             # TODO: split the line on tabs and take the feature type (index 2)
             split_line = line.rstrip().split('\t')
-            feature_type = counts(split_line[2])
+            feature_type = split_line[2]
             # TODO: add 1 to counts for that feature type
             pass
     # TODO: for each feature type in sorted(counts), print "type<TAB>count"
