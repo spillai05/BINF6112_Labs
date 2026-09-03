@@ -23,17 +23,18 @@ def main(path):
             if line.startswith('#') or line.strip() == '':
                 continue
                 
-            #stripping the current line being read in the file and splitting it into substrings by the tab spaces
-            #saving the second index (substring) of each line, which is the feature type, into a variable called feature_type
+            #Stripping the current line being read in the file and splitting it into substrings by the tab spaces
+            #Saving the second index (substring) of each line, which is the feature type, into a variable called feature_type
             split_line = line.rstrip().split('\t') 
             feature_type = split_line[2]
 
-            #adding 1 to every specific feature count each time that particular feature type is found in a line
+            #Adding 1 to every specific feature count each time that particular feature type is found in a line
             counts[feature_type] += 1
-               
-    # TODO: for each feature type in sorted(counts), print "type<TAB>count"
-    for feature_type in sorted(counts): #traversing through the sorted feature type groups
-        print(feature_type, counts[feature_type], sep='\t') #printing each feature type and respective count, separated by a single tab
+
+    #Traversing through the sorted counts of each feature_type
+    #Printing each feature type and respective count, separated by a single tab
+    for feature_type in sorted(counts): 
+        print(feature_type, counts[feature_type], sep='\t')
 
 if __name__ == "__main__":
     main(sys.argv[1])
