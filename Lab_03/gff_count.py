@@ -19,9 +19,10 @@ def main(path):
     counts = Counter()
     with open(path) as fh:
         for line in fh:
-            # TODO: skip comment lines (start with '#') and blank lines
+            #Passing the line if it starts with a '#' or if the line, stripped of other characters, is blank
             if line.startswith('#') or line.strip() == '':
-                continue    #Passing the line if it contains a '#' or if the line, stripped, is blank
+                continue
+                
             # TODO: split the line on tabs and take the feature type (index 2)
             split_line = line.rstrip().split('\t') #stripping the current line in the file and splitting it into substrings by the tab spaces
             feature_type = split_line[2]
