@@ -28,8 +28,9 @@ def main(path):
             split_line = line.rstrip().split('\t') 
             feature_type = split_line[2]
 
-            # TODO: add 1 to counts for that feature type
-            counts[feature_type] += 1   #adding 1 to every specific feature count each time it is found in a line
+            #adding 1 to every specific feature count each time that particular feature type is found in a line
+            counts[feature_type] += 1
+               
     # TODO: for each feature type in sorted(counts), print "type<TAB>count"
     for feature_type in sorted(counts): #traversing through the sorted feature type groups
         print(feature_type, counts[feature_type], sep='\t') #printing each feature type and respective count, separated by a single tab
