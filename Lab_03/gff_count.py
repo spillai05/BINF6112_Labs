@@ -21,12 +21,12 @@ def main(path):
         for line in fh:
             # TODO: skip comment lines (start with '#') and blank lines
             if line.startswith('#') or line.strip() == '':
-                continue
+                continue    #Passing the line if it contains a '#' or if the line, stripped, is blank
             # TODO: split the line on tabs and take the feature type (index 2)
             split_line = line.rstrip().split('\t')
             feature_type = split_line[2]
             # TODO: add 1 to counts for that feature type
-            pass
+            counts[feature_type] += 1
     # TODO: for each feature type in sorted(counts), print "type<TAB>count"
 
 
