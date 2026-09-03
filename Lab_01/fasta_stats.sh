@@ -15,7 +15,7 @@ n=$(grep -c '^>' "$FILE")
 # TODO: total number of bases = all sequence characters, with headers removed
 #       and newlines deleted, then counted.
 #       Hint: grep -v '^>' "$FILE" | tr -d '\n' | wc -c
-total=
+total=$(grep -v '^>' "$FILE" | tr -d '\n' | wc -c)
 
 # TODO: number of G or C bases (case-insensitive).
 #       Hint: ... | tr -cd 'GCgc' | wc -c
