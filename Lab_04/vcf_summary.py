@@ -15,7 +15,6 @@ from collections import Counter
 
 def classify(ref, alt):
     """Return 'SNP' if this is a single-base substitution, else 'indel'."""
-    #A SNP has len(ref) == 1 AND len(alt) == 1; otherwise it is an indel
     #Checking if the VCF file's reference sequence and the alternative sequence match in length, 
     #    then you know it was a substution (SNP), otherwise it is an insertion/deletion (indel) 
     #    and return output accordingly.
@@ -45,11 +44,14 @@ def main(path):
             fields = line.rstrip("\n").split("\t")
             chrom, ref, alt = fields[0], fields[3], fields[4]
             per_chrom[chrom] += 1
-            # TODO: use classify(ref, alt) to increment snps or indels
+
+            #Calling the classify function with the reference and alternative sequences
+            #adding 1 to snps if that is what the classify function returns, else adding 1 to indel
             if classify(ref, alt) == 'SNP':
                 snps += 1
             else:
                 indels += 1
+
     print(f"SNPs: {snps}")
     print(f"indels: {indels}")
     print("variants per chromosome:")
