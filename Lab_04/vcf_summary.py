@@ -15,7 +15,10 @@ from collections import Counter
 
 def classify(ref, alt):
     """Return 'SNP' if this is a single-base substitution, else 'indel'."""
-    # TODO: a SNP has len(ref) == 1 AND len(alt) == 1; otherwise it is an indel
+    #A SNP has len(ref) == 1 AND len(alt) == 1; otherwise it is an indel
+    #Checking if the VCF file's reference sequence and the alternative sequence match in length, 
+    #    then you know it was a substution (SNP), otherwise it is an insertion/deletion (indel) 
+    #    and return output accordingly.
     if len(ref) == 1 and len(alt) == 1:
         return 'SNP'
     else:
@@ -23,11 +26,11 @@ def classify(ref, alt):
 
 
 def test_classify():
-    # TODO: assert classify('A', 'T') == 'SNP'
+    #Checking if a supposed substitution between the reference function and the alternative sequence returns 'SNP'
     assert classify('A', 'T') == 'SNP'
-    # TODO: assert classify('AT', 'A') == 'indel'
+    #Checking that a hypothetical deletion between reference and alternative sequence returns 'indel'
     assert classify('AT', 'A') == 'indel'
-    # TODO: assert classify('G', 'GTT') == 'indel'
+    #Checking that a hypothetical insertion between reference and alternative sequence returns 'indel'
     assert classify('G', 'GTT') == 'indel'
 
 
