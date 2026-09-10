@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""VCF variant summary. Complete each TODO. Run: python3 vcf_summary.py data/variants.vcf
-
-You may use an AI assistant to help. If you do, you MUST fill in the disclosure below,
-and you are responsible for the correctness of the code -- so complete the self-test too.
+"""
+VCF variant summary. Run: python3 vcf_summary.py data/variants.vcf
+--- AI-use disclosure -------------------------------------------------------
+No AI used.
+-----------------------------------------------------------------------------
+A VCF (Variant Call Format) file shows a shortened "summary" of the changes between two DNA sequences.
+It indicates metadata such as the chromosome number (e.g: chr1), position (POS), ID, reference sequence (REF), 
+    alternative sequence (ALT), QUAL, FILTER, and INFO.
+VCF files make it easy for scientists to see single nucleotide polymorphisms (SNPs), insertions/deletions (indels), 
+    and other structural variations.
 """
 import sys
 from collections import Counter
 
-# --- AI-use disclosure -------------------------------------------------------
-# TODO: If you used an AI tool, state which one, what you used it for, and your prompt(s).
-#       If you did not, write "No AI used."
-# -----------------------------------------------------------------------------
-
 
 def classify(ref, alt):
     """Return 'SNP' if this is a single-base substitution, else 'indel'."""
-    #Checking if the VCF file's reference sequence and the alternative sequence match in length, 
+    #Checking if the VCF file's reference (ref) sequence and the alternative (alt) sequence match in length, 
     #    then you know it was a substution (SNP), otherwise it is an insertion/deletion (indel) 
     #    and return output accordingly.
     if len(ref) == 1 and len(alt) == 1:
@@ -24,12 +25,13 @@ def classify(ref, alt):
         return 'indel'
 
 
+#Testing all edge cases of the classify(ref, alt) by calling it with different sequences
 def test_classify():
-    #Checking if a supposed substitution between the reference function and the alternative sequence returns 'SNP'
+    #Checking if a hypothetical substitution between the reference function and the alternative sequence returns 'SNP'
     assert classify('A', 'T') == 'SNP'
-    #Checking that a hypothetical deletion between reference and alternative sequence returns 'indel'
+    #Checking that a hypothetical deletion between the reference and alternative sequence returns 'indel'
     assert classify('AT', 'A') == 'indel'
-    #Checking that a hypothetical insertion between reference and alternative sequence returns 'indel'
+    #Checking that a hypothetical insertion between the reference and alternative sequence returns 'indel'
     assert classify('G', 'GTT') == 'indel'
 
 
@@ -46,7 +48,7 @@ def main(path):
             per_chrom[chrom] += 1
 
             #Calling the classify function with the reference and alternative sequences
-            #adding 1 to snps if that is what the classify function returns, else adding 1 to indel
+            #Adding 1 to snps if that is what the classify function returns, else adding 1 to indel
             if classify(ref, alt) == 'SNP':
                 snps += 1
             else:
