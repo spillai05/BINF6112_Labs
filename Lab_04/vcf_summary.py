@@ -5,7 +5,7 @@ VCF variant summary. Run: python3 vcf_summary.py data/variants.vcf
 No AI used.
 -----------------------------------------------------------------------------
 A VCF (Variant Call Format) file shows a shortened "summary" of the changes between two DNA sequences.
-It indicates metadata such as the chromosome number (e.g: chr1), position (POS), ID, reference sequence (REF), 
+The file has metadata such as the chromosome number (e.g: chr1), position (POS), ID, reference sequence (REF), 
     alternative sequence (ALT), QUAL, FILTER, and INFO.
 VCF files make it easy for scientists to see single nucleotide polymorphisms (SNPs), insertions/deletions (indels), 
     and other structural variations when comparing DNA sequences.
