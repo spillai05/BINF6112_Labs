@@ -36,7 +36,7 @@ def test_classify():
 
 
 def main(path):
-    test_classify()                      # validate the helper before using it
+    test_classify() # validate the helper before using it
     snps = indels = 0
     per_chrom = Counter()
     with open(path) as fh:
