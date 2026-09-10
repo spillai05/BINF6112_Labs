@@ -25,7 +25,7 @@ def classify(ref, alt):
         return 'indel'
 
 
-#Testing all edge cases of the classify(ref, alt) by calling it with different sequences
+#Testing all edge cases of the classify(ref, alt) function by calling it with different sequences
 def test_classify():
     #Checking if a hypothetical substitution between the reference function and the alternative sequence returns 'SNP'
     assert classify('A', 'T') == 'SNP'
