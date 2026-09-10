@@ -8,7 +8,7 @@ A VCF (Variant Call Format) file shows a shortened "summary" of the changes betw
 It indicates metadata such as the chromosome number (e.g: chr1), position (POS), ID, reference sequence (REF), 
     alternative sequence (ALT), QUAL, FILTER, and INFO.
 VCF files make it easy for scientists to see single nucleotide polymorphisms (SNPs), insertions/deletions (indels), 
-    and other structural variations.
+    and other structural variations when comparing DNA sequences.
 """
 import sys
 from collections import Counter
