@@ -16,6 +16,10 @@ from collections import Counter
 def classify(ref, alt):
     """Return 'SNP' if this is a single-base substitution, else 'indel'."""
     # TODO: a SNP has len(ref) == 1 AND len(alt) == 1; otherwise it is an indel
+    if len(ref) == 1 & len(alt) == 1:
+        return 'SNP'
+    else:
+        return 'indel'
     pass
 
 
