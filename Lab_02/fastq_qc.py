@@ -20,26 +20,26 @@ def main(path):
             seq = fh.readline().strip()
             plus = fh.readline()
             qual = fh.readline().strip()
-            # TODO: increment n (one record was read)
+            # increment n (one record was read)
             n += 1 # adding 1 to n every time a record is read
 
-            # TODO: add len(seq) to total_len
+            # add len(seq) to total_len
             total_len += len(seq) #adding the length of each sequence to var called total_len
 
-            # TODO: add the sum of Phred scores of qual to total_qual
+            # add the sum of Phred scores of qual to total_qual
             #       (a Phred score is ord(char) - 33)
-            total_qual += sum(ord(char) - 33 for char in qual) #added phred score calculation for each character quality and summed them
+            total_qual += sum(ord(char) - 33 for char in qual) # added phred score calculation for each character quality and summed them
                         
-            # TODO: add len(qual) to total_qbases
-            total_qbases += len(qual) #incremented total_qbases with the length of quality
+            #add len(qual) to total_qbases
+            total_qbases += len(qual) # incremented total_qbases with the length of quality
     print(f"reads: {n}")
-    # TODO: print "mean read length: X" with X = total_len / n, one decimal
-    mean_len = total_len / n #computed mean read length
-    print(f"mean read length: {mean_len:.1f}") #printed using f string
+    # print "mean read length: X" with X = total_len / n, one decimal
+    mean_len = total_len / n # computed mean read length
+    print(f"mean read length: {mean_len:.1f}") # printed using f string
 
-    # TODO: print "mean quality (Phred): X" with X = total_qual / total_qbases, two decimals
-    mean_qual = total_qual / total_qbases #computed mean quality
-    print(f"mean quality (Phred): {mean_qual:.2f}") #printed using f string
+    # print "mean quality (Phred): X" with X = total_qual / total_qbases, two decimals
+    mean_qual = total_qual / total_qbases # computed mean quality
+    print(f"mean quality (Phred): {mean_qual:.2f}") # printed using f string
 
 if __name__ == "__main__":
     main(sys.argv[1])
