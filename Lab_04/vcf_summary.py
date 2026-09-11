@@ -16,7 +16,7 @@ from collections import Counter
 
 def classify(ref, alt):
     """Return 'SNP' if this is a single-base substitution, else 'indel'."""
-    #Checking if the VCF file's reference (ref) sequence and the alternative (alt) sequence match in length, 
+    #Checking if the VCF file's reference (ref) sequence and the alternative (alt) sequence equal 1, 
     #    then you know it was a substution (SNP), otherwise it is an insertion/deletion (indel) 
     #    and return output accordingly.
     if len(ref) == 1 and len(alt) == 1:
