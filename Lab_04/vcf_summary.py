@@ -50,6 +50,47 @@ def test_classify():
         assert classify("A", "") == "indel"
 
 
+def validate_file(path):
+    """Validate that the file exists, is non-empty, and conforms to basic VCF format.
+
+    Args:
+        path (str): File system path to validate.
+    """
+    if not os.path.isfile(path):
+        sys.stderr.write(f"Error: File '{path}' does not exist or is not a regular file.\n")
+        sys.exit(1)
+
+    if os.path.getsize(path) == 0:
+        sys.stderr.write(f"Error: File '{path}' is empty.\n")
+        sys.exit(1)
+
+    has_data = False
+    with open(path, "r") as fh:
+        for line_num, line in enumerate(fh, start=1):
+            line_str = line.strip()
+            if not line_str or line_str.startswith("#"):
+                continue
+
+            has_data = True
+            fields = line.rstrip("\r\n").split("\t")
+            if len(fields) < 5:
+                ws_fields = line_str.split()
+                if len(ws_fields) >= 5:
+                    sys.stderr.write(
+                        f"Error: Line {line_num} in '{path}' appears space-delimited instead of tab-delimited.\n"
+                    )
+                else:
+                    sys.stderr.write(
+                        f"Error: File '{path}' is malformed at line {line_num}. "
+                        f"Expected >= 5 fields, found {len(fields)}.\n"
+                    )
+                sys.exit(1)
+
+    if not has_data:
+        sys.stderr.write(f"Warning: File '{path}' contains header lines but no variant records.\n")
+
+
+
 def main(path):
     test_classify() # validate the helper before using it
     snps = indels = 0
