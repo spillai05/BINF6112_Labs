@@ -27,12 +27,27 @@ def classify(ref, alt):
 
 #Testing all edge cases of the classify(ref, alt) function by calling it with different sequences
 def test_classify():
-    #Checking if a hypothetical substitution between the reference ('A') function and the alternative ('T') sequence returns 'SNP'
-    assert classify('A', 'T') == 'SNP'
-    #Checking that a hypothetical deletion between the reference ('AT') and alternative ('T') sequence returns 'indel'
-    assert classify('AT', 'A') == 'indel'
-    #Checking that a hypothetical insertion between the reference ('G') and alternative ('GTT') sequence returns 'indel'
-    assert classify('G', 'GTT') == 'indel'
+        # Standard SNPs (transitions and transversions)
+        assert classify("A", "T") == "SNP"
+        assert classify("C", "G") == "SNP"
+        assert classify("T", "C") == "SNP"
+        assert classify("G", "A") == "SNP"
+    
+        # Simple deletions (len(ref) > len(alt))
+        assert classify("AT", "A") == "indel"
+        assert classify("CAG", "C") == "indel"
+    
+        # Simple insertions (len(alt) > len(ref))
+        assert classify("G", "GTT") == "indel"
+        assert classify("A", "ACGT") == "indel"
+    
+        # Complex / block substitutions (both len > 1)
+        assert classify("AT", "CG") == "indel"
+        assert classify("ATC", "TG") == "indel"
+    
+        # Edge cases (empty alleles or non-standard calls)
+        assert classify("", "A") == "indel"
+        assert classify("A", "") == "indel"
 
 
 def main(path):
