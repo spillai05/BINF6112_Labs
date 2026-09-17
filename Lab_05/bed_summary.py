@@ -8,7 +8,7 @@
 import sys
 
 def calculate_interval_length(start: int, end: int) -> int:
-    """Calculate the length of a BED interval."""
+    """Calculate the length of a BED interval using the start and end positions."""
     # A BED interval is 0-based half-open, so its length is (end - start).
     return end - start
 
@@ -59,16 +59,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-"""
-def go(f):
-    x=open(f); n=0; t=0
-    for l in x:
-        if l.strip()=='':continue
-        p=l.split()
-        n=n+1
-        t=t+(int(p[2])-int(p[1]))
-    print('intervals: '+str(n))
-    print('total covered bp: '+str(t))
-go(sys.argv[1])
-"""
