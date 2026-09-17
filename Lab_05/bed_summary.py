@@ -34,9 +34,21 @@ def summarize(path: str) -> tuple[int, int]:
     return (interval_count, total_coverage_bp)
 
 def main() -> None:
-    """Read the file path from command line arguments and print summary stats."""
+    """Validate input argument, calculate summary stats, and display output."""
+    # Check if a file path argument was provided
+    if len(sys.argv) < 2:
+        sys.stderr.write("Error: Missing file argument.\n")
+        sys.stderr.write("Usage: python3 bed_summary.py <path_to_bed_file>\n")
+        sys.exit(1)
+
     bed_file_path = sys.argv[1]
-    interval_count, total_coverage_bp = summarize(bed_file_path)
+
+    # Safely handle missing file errors
+    try:
+        interval_count, total_coverage_bp = summarize(bed_file_path)
+    except FileNotFoundError:
+        sys.stderr.write(f"Error: File '{bed_file_path}' not found.\n")
+        sys.exit(1)
 
     print(f'intervals: {interval_count}')
     print(f'total covered bp: {total_coverage_bp}')
