@@ -5,8 +5,16 @@
 #   - use meaningful variable names,
 #   - split the work into small, single-purpose functions,
 #   - add a module docstring and a comment on the non-obvious line.
-# A BED interval is 0-based half-open, so its length is (end - start).
+
+
 import sys
+
+def interval_length(start: int, end: int) -> int:
+    """Calculate the length of a BED interval."""
+    # A BED interval is 0-based half-open, so its length is (end - start).
+    return end - start
+
+"""
 def go(f):
     x=open(f); n=0; t=0
     for l in x:
@@ -17,3 +25,4 @@ def go(f):
     print('intervals: '+str(n))
     print('total covered bp: '+str(t))
 go(sys.argv[1])
+"""
