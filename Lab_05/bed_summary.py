@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-# LAB 05: this script WORKS but is messy. REFACTOR it into clean, type-hinted Python
-# without changing what it prints:
-#   - add type hints to the functions,
-#   - use meaningful variable names,
-#   - split the work into small, single-purpose functions,
-#   - add a module docstring and a comment on the non-obvious line.
+# Paste 'python3 bed_summary.py data/regions.bed' into terminal to run
 
 import sys
 
