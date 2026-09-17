@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 # Paste 'python3 bed_summary.py data/regions.bed' into terminal to run
+#--------------------AI use Disclosure--------------------------
+#Used Gemini, had a conversation on explaining the lab and helping
+#    with syntax. Prompts available upon request.
+#---------------------------------------------------------------
 
 import sys
 
@@ -8,7 +12,7 @@ def calculate_interval_length(start: int, end: int) -> int:
     # A BED interval is 0-based half-open, so its length is (end - start).
     return end - start
 
-def summarize_path(path: str) -> tuple[int, int]:
+def summarize(path: str) -> tuple[int, int]:
     """Return the number of intervals and total covered base pairs."""
     interval_count = 0
     total_coverage_bp = 0
@@ -32,7 +36,7 @@ def summarize_path(path: str) -> tuple[int, int]:
 def main() -> None:
     """Read the file path from command line arguments and print summary stats."""
     bed_file_path = sys.argv[1]
-    interval_count, total_coverage_bp = summarize_path(bed_file_path)
+    interval_count, total_coverage_bp = summarize(bed_file_path)
 
     print(f'intervals: {interval_count}')
     print(f'total covered bp: {total_coverage_bp}')
