@@ -6,14 +6,33 @@
 #   - split the work into small, single-purpose functions,
 #   - add a module docstring and a comment on the non-obvious line.
 
-
 import sys
 
-def interval_length(start: int, end: int) -> int:
+def calculate_interval_length(start: int, end: int) -> int:
     """Calculate the length of a BED interval."""
     # A BED interval is 0-based half-open, so its length is (end - start).
     return end - start
 
+def summarize_path(path: str) -> tuple[int, int]:
+    """Return the number of intervals and total covered base pairs."""
+    interval_count = 0
+    total_coverage_bp = 0
+
+    with open(path) as bed_file:
+        for line in bed_file:
+            if line.strip() == '':
+                continue
+
+            fields = line.split()
+            start_position = int(fields[1])
+            end_position = int(fields[2])
+
+            interval_length = calculate_interval_length(start_position, end_position)
+
+            interval_count += 1
+            total_coverage_bp += interval_length
+
+    return (interval_count, total_coverage_bp)
 """
 def go(f):
     x=open(f); n=0; t=0
