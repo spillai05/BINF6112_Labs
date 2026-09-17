@@ -23,6 +23,10 @@ def summarize(path: str) -> tuple[int, int]:
                 continue
 
             fields = line.split()
+            #verifying that the BED line format contains 3 values
+            if len(fields) < 3:
+                raise ValueError(f"Invalid BED line format: {line}")
+
             start_position = int(fields[1])
             end_position = int(fields[2])
 
