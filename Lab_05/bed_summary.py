@@ -33,6 +33,18 @@ def summarize_path(path: str) -> tuple[int, int]:
             total_coverage_bp += interval_length
 
     return (interval_count, total_coverage_bp)
+
+def main() -> None:
+    """Read the file path from command line arguments and print summary stats."""
+    bed_file_path = sys.argv[1]
+    interval_count, total_coverage_bp = summarize_path(bed_file_path)
+
+    print(f'intervals: {interval_count}')
+    print(f'total covered bp: {total_coverage_bp}')
+
+if __name__ == "__main__":
+    main()
+
 """
 def go(f):
     x=open(f); n=0; t=0
