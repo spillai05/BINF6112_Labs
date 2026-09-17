@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Paste 'python3 bed_summary.py data/regions.bed' into terminal to run
+# Paste 'python3 bed_summary.py data/regions.bed' into command terminal to run
+
 #--------------------AI use Disclosure--------------------------
 #Used Gemini, had a conversation on explaining the lab and helping
 #    with syntax. Prompts available upon request.
