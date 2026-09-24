@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Filter a gene table with comprehensions.
 Run: python3 gene_filter.py data/genes.csv
+-------------AI Use Disclosure-----------------------
+Used Google Gemini for collaboration and held
+    a conversation. Prompts available upon request.
+-----------------------------------------------------
 """
 import csv
 import os, sys
