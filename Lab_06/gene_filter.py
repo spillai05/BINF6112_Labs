@@ -13,21 +13,21 @@ def main(path):
         sys.stderr.write(f"error: {path} not found\n")
         sys.exit(1)
 
-    reader = csv.DictReader(fh)
-    
-    #Check if the file is completely empty (no headers)
-    if reader.fieldnames is None:
-        sys.stderr.write("error: file is empty\n")
-        sys.exit(1)
-
-    #Check if the CSV has the required headers/format
-    required = {'gene', 'length', 'gc'}
-    if not required.issubset(reader.fieldnames):
-        sys.stderr.write("error: incorrect CSV format\n")
-        sys.exit(1)
-    
     with open(path) as fh:
-        rows = list(csv.DictReader(fh))
+            reader = csv.DictReader(fh)
+    
+            #Check if the file is completely empty (no headers)
+            if reader.fieldnames is None:
+                sys.stderr.write("error: file is empty\n")
+                sys.exit(1)
+
+            #Check if the CSV has the required headers/format
+            required = {'gene', 'length', 'gc'}
+            if not required.issubset(reader.fieldnames):
+                sys.stderr.write("error: incorrect CSV format\n")
+                sys.exit(1)
+
+            rows = list(reader)
 
     #Check if file had headers but no data rows
     if not rows:
