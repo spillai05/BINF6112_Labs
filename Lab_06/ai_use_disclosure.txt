@@ -1,0 +1,20 @@
+AI USE DISCLOSURE STATEMENT
+
+Tool Used: AI Conversational Coding Assistant
+Task / Project: Python script error handling (gene_filter.py)
+
+Scope and Purpose of Use:
+AI was used as a learning and debugging assistant to help implement robust error handling in a Python script (gene_filter.py). Specifically, AI assistance was utilized for:
+
+* Guidance on structural placement and syntax for error checking (file existence, header verification, and empty file validation).
+
+* Formatting error messages to output to standard error (sys.stderr) and terminating execution using sys.exit(1) rather than try...except blocks.
+
+* Diagnosing runtime errors (UnboundLocalError, KeyError) related to variable scoping and iterator states within 'with open(...)' blocks and csv.DictReader.
+
+Human Contribution:
+All core logic, data filtering comprehensions, variable definitions, and actual script modifications were written and integrated by the author. The AI provided coaching on syntax, code structure placement, and error troubleshooting without writing the primary application logic directly.
+
+## Author Name: Shanthi Pillai
+
+## Date: 09/24/2027
