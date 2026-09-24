@@ -3,10 +3,16 @@
 Run: python3 gene_filter.py data/genes.csv
 """
 import csv
-import sys
+import os, sys
 
 
 def main(path):
+
+    #Checking for a valid file path
+    if not os.path.exists(path):
+        sys.stderr.write(f"error: {path} not found\n")
+        sys.exit(1)
+    
     with open(path) as fh:
         rows = list(csv.DictReader(fh))
     
