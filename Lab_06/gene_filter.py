@@ -12,9 +12,27 @@ def main(path):
     if not os.path.exists(path):
         sys.stderr.write(f"error: {path} not found\n")
         sys.exit(1)
+
+    reader = csv.DictReader(fh)
+    
+    #Check if the file is completely empty (no headers)
+    if reader.fieldnames is None:
+        sys.stderr.write("error: file is empty\n")
+        sys.exit(1)
+
+    #Check if the CSV has the required headers/format
+    required = {'gene', 'length', 'gc'}
+    if not required.issubset(reader.fieldnames):
+        sys.stderr.write("error: incorrect CSV format\n")
+        sys.exit(1)
     
     with open(path) as fh:
         rows = list(csv.DictReader(fh))
+
+    #Check if file had headers but no data rows
+    if not rows:
+        sys.stderr.write("error: file contains no data\n")
+        sys.exit(1)
     
     #A comprehension that checks whether each r (a single row) in all the csv rows has a decimal 'gc' value > 0.5.
     gc_rich = [r for r in rows if float(r['gc']) > 0.5]
