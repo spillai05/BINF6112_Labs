@@ -12,7 +12,7 @@ def main(path):
     # TODO: gc_rich = list of rows where float(row["gc"]) > 0.5   (a comprehension)
     gc_rich = [r for r in rows if float(r['gc']) > 0.5]
     # TODO: names = sorted list of the "gene" values in gc_rich   (a comprehension)
-    names = []
+    names = sorted(r['gene'] for r in gc_rich)
     # TODO: mean_len = mean of int(row["length"]) over gc_rich
     mean_len = 0
     print(f"GC-rich genes: {', '.join(names)}")
