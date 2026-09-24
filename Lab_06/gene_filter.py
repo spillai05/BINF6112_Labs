@@ -14,7 +14,7 @@ def main(path):
     # TODO: names = sorted list of the "gene" values in gc_rich   (a comprehension)
     names = sorted(r['gene'] for r in gc_rich)
     # TODO: mean_len = mean of int(row["length"]) over gc_rich
-    mean_len = 0
+    mean_len = sum(int(r['length']) for r in gc_rich) / len(gc_rich)
     print(f"GC-rich genes: {', '.join(names)}")
     print(f"mean length of GC-rich genes: {mean_len:.2f}")
 
