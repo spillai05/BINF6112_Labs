@@ -1,0 +1,63 @@
+================================================================================
+AI USE DISCLOSURE STATEMENT
+================================================================================
+
+Course: BINF 6112 / BINF 8112 - Programming II
+Assignment: Lab 05 - Refactoring a BED Interval Script
+Date: September 17, 2026
+Student Name: Shanthi
+
+--------------------------------------------------------------------------------
+1. AI TOOL INFORMATION
+--------------------------------------------------------------------------------
+- Tool Used: Gemini
+- AI Assistant Role: Interactive Refactoring Guide & Code Reviewer
+- Primary Interaction Mode: Concept explanation, pseudocode generation, logic verification, and edge case discussion.
+
+--------------------------------------------------------------------------------
+2. SUMMARY OF COLLABORATION & SCOPE OF USE
+--------------------------------------------------------------------------------
+The AI tool was utilized as a thought partner to guide the step-by-step refactoring 
+of an existing working script (`bed_summary.py`) without providing full pre-written solution files.
+
+Key areas of assistance included:
+1. Code Explanation:
+   - Walked through the legacy `bed_summary.py` script line-by-line to detail file handling, parsing 0-based half-open intervals, and accumulator logic.
+
+2. Architecture & Design (Pseudocode):
+   - Provided high-level pseudocode for decomposing the script into single-purpose functions:
+     * `calculate_interval_length`: Pure function for computing region span.
+     * `summarize_path` / `summarize`: File opening, filtering, and metric calculation.
+     * `main`: Command-line interface, input validation, and execution wrapper.
+
+3. Code Review & Troubleshooting:
+   - Evaluated user-submitted Python function drafts (via image uploads).
+   - Spotted runtime errors (e.g., mismatched function calls, parameter list conflicts in `main(path: str)` vs `main()`).
+   - Verified compliance with PEP 8 standards, type hint annotations (`int`, `str`, `tuple[int, int]`, `None`), and docstrings.
+
+4. Input Validation & Edge Case Hardening:
+   - Recommended command-line argument validation (`sys.argv` length check).
+   - Advised on proper placement of file error handling (`try/except FileNotFoundError` in `main`).
+   - Discussed line-level validation (`len(fields) >= 3`) inside `summarize()` to handle malformed BED lines.
+
+--------------------------------------------------------------------------------
+3. REPRESENTATIVE PROMPTS
+--------------------------------------------------------------------------------
+- "explain how the code in bed_summary works... walk me through in pseudocode the steps I should take to break it down but still produce the same output..."
+- "this is my first function, can you run this and let me know if it works?"
+- "im not sure how to complete the extraction? what is the name of the path here as input?"
+- "shouldn't we put in sys.argv[1] as the parameter when we call main?"
+- "have i covered all edge cases? how can I improve my summarize function to handle empty files or files with improper format?"
+- "is this a correct check to make sure that the bed file is in the correct format?"
+
+--------------------------------------------------------------------------------
+4. VERIFICATION & ACADEMIC INTEGRITY STATEMENT
+--------------------------------------------------------------------------------
+I confirm that I independently implemented the final Python implementation based 
+on the conceptual guidance provided during this session. I verified that all line parsing, 
+interval length calculations, variable naming, and error handling strictly produce 
+the expected output defined in `expected_output.txt`.
+
+Signature / Name: [Your Name]
+Date: September 17, 2026
+================================================================================
