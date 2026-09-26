@@ -4,6 +4,23 @@ Run: python3 gene_filter.py data/genes.csv
 -------------AI Use Disclosure-----------------------
 Used Google Gemini for collaboration and held
     a conversation. Prompts available upon request.
+
+AI ASSISTANT PROMPTS USED FOR DEVELOPMENT & DEBUGGING:
+
+1. "How can I add additional checks to make sure my code works on invalid file 
+   paths and csv files that are empty or in incorrect format? do not directly 
+   give me the answer, I only struggle with syntax and where to place these 
+   checks. I want to write these messages to stderr, not do a try catch."
+
+2. "would this work for just checking for a valid file path?"
+
+3. "can we simplify this a bit? how can I just check that the file is not empty 
+   and it is in correct format?"
+
+4. "I am getting the following error: UnboundLocalError: cannot access local 
+   variable 'fh'. where it is not associated with a value?"
+
+5. "why am I getting an error for accessing 'gc' now?"
 -----------------------------------------------------
 """
 import csv
