@@ -7,7 +7,8 @@ Used Google Gemini for collaboration and held
 -----------------------------------------------------
 """
 import csv
-import os, sys
+import os
+import sys
 
 
 def main(path):
@@ -46,7 +47,7 @@ def main(path):
     
     #A comprehension that computes mean length of gc_rich genes by
     #   adding the length of each gene per row in gc_rich and 
-    #   dividing it by the total length of the gc_rich list.
+    #   dividing it by the total gene count of the gc_rich list.
     mean_len = sum(int(r['length']) for r in gc_rich) / len(gc_rich) if gc_rich else 0
     
     print(f"GC-rich genes: {', '.join(names)}")
