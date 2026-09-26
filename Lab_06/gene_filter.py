@@ -47,7 +47,7 @@ def main(path):
     #A comprehension that computes mean length of gc_rich genes by
     #   adding the length of each gene per row in gc_rich and 
     #   dividing it by the total length of the gc_rich list.
-    mean_len = sum(int(r['length']) for r in gc_rich) / len(gc_rich)
+    mean_len = sum(int(r['length']) for r in gc_rich) / len(gc_rich) if gc_rich else 0
     
     print(f"GC-rich genes: {', '.join(names)}")
     print(f"mean length of GC-rich genes: {mean_len:.2f}")
