@@ -39,6 +39,12 @@ def read_fasta(path):
         for line in fh:
             line = line.rstrip("\n")
             if line.startswith(">"):
+                
+                # Check for multiple entries
+                if identifier is not None:
+                    sys.stderr.write("error: multiple FASTA entries\n")
+                    sys.exit(1)
+
                 if identifier is not None:
                     yield SequenceRecord(identifier, "".join(seq))
                 identifier, seq = line[1:], []
