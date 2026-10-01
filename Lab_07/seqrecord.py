@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Parse a FASTA into SequenceRecord objects and report per-record stats.
-Complete each TODO. Run: python3 seqrecord.py data/sequences.fasta
+"""
+Parse a FASTA into SequenceRecord objects and report per-record stats.
+Run: python3 seqrecord.py data/sequences.fasta
 """
 import sys
 import os
@@ -50,9 +51,7 @@ def read_fasta(path):
 
                  # Check for invalid DNA characters
                 if any(base.upper() not in "ACGTN" for base in line):
-                    sys.stderr.write(
-                        "error: invalid DNA sequence\n"
-                    )
+                    sys.stderr.write("error: invalid DNA sequence\n")
                     sys.exit(1)
 
                 seq.append(line)
