@@ -49,6 +49,11 @@ def read_fasta(path):
                     yield SequenceRecord(identifier, "".join(seq))
                 identifier, seq = line[1:], []
             else:
+                # Check for invalid FASTA format
+                if identifier is None:
+                    sys.stderr.write("error: invalid FASTA format\n")
+                    sys.exit(1)
+
                 seq.append(line)
     if identifier is not None:
         yield SequenceRecord(identifier, "".join(seq))
