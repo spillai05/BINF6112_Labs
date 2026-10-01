@@ -20,7 +20,7 @@ class SequenceRecord:
         return len(self.seq)
 
     def gc_content(self):
-        #Verify that length of sequence isn't 0
+        #Check if length is 0 to prevent ZeroDivisionError
         if len(self.seq) == 0:
             return 0
         return sum(b in 'GC' for b in self.seq) / len(self.seq)
