@@ -56,6 +56,10 @@ def read_fasta(path):
 
                 seq.append(line)
     if identifier is not None:
+        # Check for an entry with no sequence
+        if not seq:
+            sys.stderr.write("error: FASTA entry has no sequence\n")
+            sys.exit(1)
         yield SequenceRecord(identifier, "".join(seq))
 
 
