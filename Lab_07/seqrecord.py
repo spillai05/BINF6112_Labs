@@ -15,6 +15,9 @@ class SequenceRecord:
         return len(self.seq)
 
     def gc_content(self):
+        #Verify that length of sequence isn't 0
+        if len(self.seq) == 0:
+            return 0
         return sum(b in 'GC' for b in self.seq) / len(self.seq)
 
 
@@ -24,6 +27,11 @@ def read_fasta(path):
     #Checking for a valid file path
     if not os.path.exists(path):
         sys.stderr.write(f"error: {path} not found\n")
+        sys.exit(1)
+
+    # Checking for an empty file
+    if os.path.getsize(path) == 0:
+        sys.stderr.write(f"error: {path} is empty\n")
         sys.exit(1)
 
     identifier, seq = None, []
