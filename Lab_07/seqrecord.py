@@ -3,6 +3,7 @@
 Complete each TODO. Run: python3 seqrecord.py data/sequences.fasta
 """
 import sys
+import os
 
 
 class SequenceRecord:
@@ -19,6 +20,12 @@ class SequenceRecord:
 
 def read_fasta(path):
     """Yield SequenceRecord objects from a FASTA file."""
+
+    #Checking for a valid file path
+    if not os.path.exists(path):
+        sys.stderr.write(f"error: {path} not found\n")
+        sys.exit(1)
+
     identifier, seq = None, []
     with open(path) as fh:
         for line in fh:
