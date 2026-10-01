@@ -3,8 +3,9 @@
 Parse a FASTA into SequenceRecord objects and report per-record stats.
 Run: python3 seqrecord.py data/sequences.fasta
 --------------------AI use disclosure---------------------------------
-Used ChatGPT for help with adding certain checks- had a conversation. Prompts
-    available upon request.
+Used ChatGPT for help with adding certain checks- had a conversation. 
+Prompts available upon request.
+----------------------------------------------------------------------
 """
 import sys
 import os
