@@ -13,7 +13,7 @@ class SequenceRecord:
 
     def __len__(self):
         # TODO: return the length of the stored sequence
-        pass
+        return len(self.seq)
 
     def gc_content(self):
         # TODO: return the fraction of G or C bases in the stored sequence
