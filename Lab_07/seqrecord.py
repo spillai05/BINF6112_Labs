@@ -8,7 +8,8 @@ import sys
 class SequenceRecord:
     def __init__(self, identifier, seq):
         # TODO: store identifier on self, and store seq uppercased on self
-        pass
+        self.identifier = identifier
+        self.seq = seq.upper()
 
     def __len__(self):
         # TODO: return the length of the stored sequence
