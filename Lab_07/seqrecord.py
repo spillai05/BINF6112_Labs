@@ -41,8 +41,21 @@ def read_fasta(path):
             line = line.rstrip("\n")
             if line.startswith(">"):
                 if identifier is not None:
+                    # Check for an entry with no sequence
+                    if not seq:
+                        sys.stderr.write("error: FASTA entry has no sequence\n")
+                        sys.exit(1)
                     yield SequenceRecord(identifier, "".join(seq))
+                
                 identifier, seq = line[1:], []
+                
+                # Check for an empty identifier
+                if not identifier:
+                    sys.stderr.write(
+                        "error: FASTA header has no identifier\n"
+                    )
+                    sys.exit(1)
+
             else:
                 # Check for invalid FASTA format
                 if identifier is None:
@@ -56,10 +69,6 @@ def read_fasta(path):
 
                 seq.append(line)
     if identifier is not None:
-        # Check for an entry with no sequence
-        if not seq:
-            sys.stderr.write("error: FASTA entry has no sequence\n")
-            sys.exit(1)
         yield SequenceRecord(identifier, "".join(seq))
 
 
