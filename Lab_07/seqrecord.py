@@ -72,6 +72,7 @@ def read_fasta(path):
                     sys.exit(1)
 
                 seq.append(line)
+    
     if identifier is not None:
         #Check if the last entry is missing a sequence
         if not seq:
