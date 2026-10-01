@@ -17,7 +17,7 @@ class SequenceRecord:
 
     def gc_content(self):
         # TODO: return the fraction of G or C bases in the stored sequence
-        pass
+        return sum(b in 'GC' for b in self.seq) / len(self.seq)
 
 
 def read_fasta(path):
