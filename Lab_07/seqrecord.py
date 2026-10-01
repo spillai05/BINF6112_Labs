@@ -7,16 +7,13 @@ import sys
 
 class SequenceRecord:
     def __init__(self, identifier, seq):
-        # TODO: store identifier on self, and store seq uppercased on self
         self.identifier = identifier
         self.seq = seq.upper()
 
     def __len__(self):
-        # TODO: return the length of the stored sequence
         return len(self.seq)
 
     def gc_content(self):
-        # TODO: return the fraction of G or C bases in the stored sequence
         return sum(b in 'GC' for b in self.seq) / len(self.seq)
 
 
