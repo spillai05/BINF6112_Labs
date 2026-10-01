@@ -39,7 +39,6 @@ def read_fasta(path):
         for line in fh:
             line = line.rstrip("\n")
             if line.startswith(">"):
-
                 if identifier is not None:
                     yield SequenceRecord(identifier, "".join(seq))
                 identifier, seq = line[1:], []
@@ -47,6 +46,13 @@ def read_fasta(path):
                 # Check for invalid FASTA format
                 if identifier is None:
                     sys.stderr.write("error: invalid FASTA format\n")
+                    sys.exit(1)
+
+                 # Check for invalid DNA characters
+                if any(base.upper() not in "ACGTN" for base in line):
+                    sys.stderr.write(
+                        "error: invalid DNA sequence\n"
+                    )
                     sys.exit(1)
 
                 seq.append(line)
