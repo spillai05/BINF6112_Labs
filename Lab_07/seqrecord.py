@@ -9,6 +9,7 @@ Prompts available in AI disclosure.
 """
 import sys
 import os
+import argparse
 
 
 class SequenceRecord:
@@ -92,4 +93,7 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", help="path to FASTA file")
+    args = parser.parse_args()
+    main(args.path)
