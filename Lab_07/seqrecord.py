@@ -13,13 +13,16 @@ import argparse
 
 
 class SequenceRecord:
+    """Initializing SequenceRecord instance of a sequence."""
     def __init__(self, identifier, seq):
         self.identifier = identifier
         self.seq = seq.upper()
 
+    """Returning the integer length of a sequence."""
     def __len__(self):
         return len(self.seq)
 
+    """Returning the gc_content as a decimal."""
     def gc_content(self):
         # Check if length is 0 to prevent ZeroDivisionError
         if len(self.seq) == 0:
@@ -91,7 +94,7 @@ def main(path):
     for record in read_fasta(path):
         print(f"{record.identifier}\t{len(record)}\t{record.gc_content():.2f}")
 
-
+# Check that file is being run with path argument
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("path", help="path to FASTA file")
