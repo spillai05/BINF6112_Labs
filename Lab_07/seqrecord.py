@@ -46,8 +46,7 @@ def read_fasta(path):
 
             # Check for blank lines
             if not line:
-                sys.stderr.write("error: blank line in FASTA file\n")
-                sys.exit(1)
+                continue
 
             if line.startswith(">"):
                 if identifier is not None:
