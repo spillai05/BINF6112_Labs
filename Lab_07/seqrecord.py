@@ -4,7 +4,7 @@ Parse a FASTA into SequenceRecord objects and report per-record stats.
 Run: python3 seqrecord.py data/sequences.fasta
 --------------------AI use disclosure---------------------------------
 Used ChatGPT for help with adding certain checks- had a conversation. 
-Prompts available upon request.
+Prompts available in AI disclosure.
 ----------------------------------------------------------------------
 """
 import sys
@@ -20,7 +20,7 @@ class SequenceRecord:
         return len(self.seq)
 
     def gc_content(self):
-        #Check if length is 0 to prevent ZeroDivisionError
+        # Check if length is 0 to prevent ZeroDivisionError
         if len(self.seq) == 0:
             return 0
         return sum(b in 'GC' for b in self.seq) / len(self.seq)
@@ -29,7 +29,7 @@ class SequenceRecord:
 def read_fasta(path):
     """Yield SequenceRecord objects from a FASTA file."""
 
-    #Checking for a valid file path
+    # Checking for a valid file path
     if not os.path.exists(path):
         sys.stderr.write(f"error: {path} not found\n")
         sys.exit(1)
@@ -44,7 +44,7 @@ def read_fasta(path):
         for line in fh:
             line = line.rstrip("\n")
 
-            #Check for blank lines
+            # Check for blank lines
             if not line:
                 sys.stderr.write("error: blank line in FASTA file\n")
                 sys.exit(1)
@@ -78,7 +78,7 @@ def read_fasta(path):
                 seq.append(line)
     
     if identifier is not None:
-        #Check if the last entry is missing a sequence
+        # Check if the last entry is missing a sequence
         if not seq:
             sys.stderr.write(
                 "error: FASTA entry has no sequence\n"
