@@ -1,5 +1,5 @@
 """pdb_tools -- a small toolkit for summarizing PDB structures.
-LAB 08: complete each TODO. (Our sample PDB is whitespace-separated for simplicity;
+(The sample PDB is whitespace-separated for simplicity;
 real PDB files use fixed columns.)
 
 Field layout after line.split():
