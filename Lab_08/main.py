@@ -11,14 +11,14 @@ import argparse
 
 
 def main(path):
-    print(f"atoms: {pdb_tools.count_atoms(path)}")
-    print(f"chains: {pdb_tools.count_chains(path)}")
-    print(f"residues: {pdb_tools.count_residues(path)}")
+    sys.stdout.write(f"atoms: {pdb_tools.count_atoms(path)}\n")
+    print(f"chains: {pdb_tools.count_chains(path)}\n")
+    print(f"residues: {pdb_tools.count_residues(path)}\n")
 
 
 # Check that file is being run with path argument
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("path", help="path to pdb file")
+    parser.add_argument("-i", "--input", help="Path to pdb file (string)")
     args = parser.parse_args()
-    main(args.path)
+    main(args.input)

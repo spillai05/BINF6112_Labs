@@ -29,7 +29,7 @@ def atom_records(path):
                     yield fields
 
 
-def count_atoms(path):
+def count_atoms(path: str) -> int:
     """Return the number of ATOM records"""
     count = 0
     for record in atom_records(path):
@@ -37,11 +37,11 @@ def count_atoms(path):
     return count
 
 
-def count_chains(path):
+def count_chains(path: str) -> int:
     """Return the number of DISTINCT chain IDs (field index 4)"""
     return len({f[4] for f in atom_records(path)})
 
 
-def count_residues(path):
+def count_residues(path: str) -> int:
     """Return the number of DISTINCT (chain, resSeq) pairs (indices 4 and 5)"""
     return len({(f[4], f[5]) for f in atom_records(path)})
