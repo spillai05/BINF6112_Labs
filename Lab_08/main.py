@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 # Run python3 main.py data/structure.pdb
+#-------------------AI use disclosure--------------------------
+#Used Gemini and had a conversation. Prompts included in AI
+#    disclosure file.
+#--------------------------------------------------------------
 """Summarize a PDB structure using the pdb_tools module."""
 import sys
 import pdb_tools
