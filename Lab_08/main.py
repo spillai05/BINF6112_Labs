@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Run python3 main.py data/structure.pdb
 """Summarize a PDB structure using the pdb_tools module."""
 import sys
 import pdb_tools
