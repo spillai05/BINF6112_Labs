@@ -22,8 +22,11 @@ def atom_records(path):
     
     with open(path) as fh:
         for line in fh:
-            if line.startswith("ATOM"):
-                yield line.split()
+            clean_line = line.strip() #stripping any whitespace in the front and end of the line
+            if clean_line.upper().startswith("ATOM"): #covering case-sensitivity in file
+                fields = clean_line.split()
+                if len(fields) >= 6: #checking that there is the correct number of fields
+                    yield fields
 
 
 def count_atoms(path):
