@@ -3,6 +3,7 @@
 """Summarize a PDB structure using the pdb_tools module."""
 import sys
 import pdb_tools
+import argparse
 
 
 def main(path):
@@ -11,5 +12,9 @@ def main(path):
     print(f"residues: {pdb_tools.count_residues(path)}")
 
 
+# Check that file is being run with path argument
 if __name__ == "__main__":
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", help="path to pdb file")
+    args = parser.parse_args()
+    main(args.path)
