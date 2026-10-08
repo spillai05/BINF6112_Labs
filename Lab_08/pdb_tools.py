@@ -39,9 +39,9 @@ def count_atoms(path):
 
 def count_chains(path):
     """Return the number of DISTINCT chain IDs (field index 4)"""
-    return len({f[4] for f in atom_records(path) if len(f) > 4}) #preventing IndexError if line doesn't have chain ID
+    return len({f[4] for f in atom_records(path)})
 
 
 def count_residues(path):
     """Return the number of DISTINCT (chain, resSeq) pairs (indices 4 and 5)"""
-    return len({(f[4], f[5]) for f in atom_records(path) if len(f) > 5})
+    return len({(f[4], f[5]) for f in atom_records(path)})
