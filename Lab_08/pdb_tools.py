@@ -27,7 +27,11 @@ def atom_records(path):
 
 
 def count_atoms(path):
-    pass
+    """Return the number of ATOM records"""
+    count = 0
+    for record in atom_records(path):
+        count += 1
+    return count
 
 
 def count_chains(path):
