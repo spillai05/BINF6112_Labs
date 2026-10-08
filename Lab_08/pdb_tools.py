@@ -40,5 +40,5 @@ def count_chains(path):
 
 
 def count_residues(path):
-    # TODO: return the number of DISTINCT (chain, resSeq) pairs (indices 4 and 5)
-    pass
+    """Return the number of DISTINCT (chain, resSeq) pairs (indices 4 and 5)"""
+    return len({(f[4], f[5]) for f in atom_records(path) if len(f) > 5})
