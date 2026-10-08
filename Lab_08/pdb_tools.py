@@ -5,10 +5,21 @@ real PDB files use fixed columns.)
 Field layout after line.split():
   [0]=ATOM  [1]=serial  [2]=atom  [3]=residue  [4]=chain  [5]=resSeq  ...
 """
-
+import sys
+import os
 
 def atom_records(path):
     """Yield the whitespace-split fields of each ATOM line in a PDB file."""
+    # Checking for a valid file path
+    if not os.path.exists(path):
+        sys.stderr.write(f"error: {path} not found\n")
+        sys.exit(1)
+    
+    # Checking for an empty file
+    if os.path.getsize(path) == 0:
+        sys.stderr.write(f"error: {path} is empty\n")
+        sys.exit(1)
+    
     with open(path) as fh:
         for line in fh:
             if line.startswith("ATOM"):
@@ -16,7 +27,6 @@ def atom_records(path):
 
 
 def count_atoms(path):
-    # TODO: return the number of ATOM records
     pass
 
 
