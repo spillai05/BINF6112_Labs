@@ -1,9 +1,10 @@
 """tree_tools -- count the tips (leaves) of a Newick tree.
 
-LAB 09: the function below has a BUG. Write tests in test_tree.py, run them, find the
+LAB 09: Write tests in test_tree.py, run them, find the
 bug, and fix it here.
 """
 import sys
+import argparse
 
 def count_tips(newick: str = "((A,B),(C,D));") -> int:
     """The function returns the number of tips (leaf labels) in a Newick tree string.
@@ -28,4 +29,41 @@ def count_tips(newick: str = "((A,B),(C,D));") -> int:
         sys.stderr.write(f"Error! The tree {newick} is unbalanced.\n")
         return False
     else:
-        return newick.count(",") + 1    # This is off by one -- your tests should catch it
+        return newick.count(",") + 1
+
+def get_input_path():
+    """
+        Parses command-line arguments to retrieve an input path.
+    """
+    parser = argparse.ArgumentParser(
+        description = "Provided a Newick format",
+    )
+    parser.add_argument("-t",
+                        "--tree",
+                        type=str,
+                        help="Path to the input file in Newick format",
+                        required=False)
+    args = parser.parse_args()
+    return args
+
+def read_tree_file(path_to_tree: str = "data/tree.nwk") -> list[str]:
+    try:
+        handle = open(path_to_tree, "r")
+    except:
+        sys.stderr.write(f"Error!Could not open file '{path_to_tree}' and read from it.\n")
+        sys.exit(1)
+    else:
+        trees = [f"{tree.strip()};" for tree in handle.read().strip().split(";") if len(tree.strip()) >= 3]
+        handle.close()
+        return trees
+
+def main(newick: str = "((A,B),(C,D));") -> None:
+    ntips = count_tips(newick)
+    sys.stdout.write(f"The tree {newick} has {ntips} tip(s).\n")
+    return 
+
+if __name__ == "__main__":
+    args = get_input_path()
+    trees = read_tree_file(args.tree)
+    for newick in trees:
+        main(newick)

@@ -1,41 +1,52 @@
-"""Tests for tree_tools.count_tips.
-Run with:   python3 test_tree.py      (or: pytest -q)
+#!/usr/bin/env python3
+
 """
-from tree_tools import count_tips
+Tests for tree_tools.count_tips.
+Run with:
+$ python3 test_tree.py
+OR
+$ pytest -q
+"""
+
 import sys
+from tree_tools import count_tips
 
 def test_empty_tree():
-    # assert count_tips("(A,B);") == 2
     tree = ""
-    ntips = count_tips(tree)
     assert count_tips(tree) == False
 
-def test_empty_tree():
-    # assert count_tips("(A,B);") == 2
+def test_no_commas():
     tree = "A"
-    ntips = count_tips(tree)
     assert count_tips(tree) == False
 
 def test_two_tips():
-    # assert count_tips("(A,B);") == 2
-    tree = "(A, B);"
+    tree = "(A,B);"
     ntips = count_tips(tree)
     assert count_tips(tree) == 2
 
-
 def test_four_tips():
-    # assert count_tips("((A,B),(C,D));") == 4
     tree = "((A,B),(C,D));"
-    expect_ntips = count_tips(tree)
+    expect_ntips = 4
     assert count_tips(tree) == expect_ntips
 
+def test_miss_open_par():
+    tree = "A,B),C,D));"
+    assert count_tips(tree) == False
+
+def test_miss_close_par():
+    tree = "((A,B,(C,D;"
+    assert count_tips(tree) == False
+
+def test_unbalanced():
+    assert count_tips("(A,B),(C,D));") == False
+    assert count_tips("((A,B,(C,D));") == False
+    assert count_tips("((A,B),(C,D);") == False
+    assert count_tips("((A,B),C,D));") == False
 
 def test_three_tips():
-    # assert count_tips("(A,(B,C));") == 3
     tree = "(A,(B,C));"
-    expect_ntips = count_tips(tree)
+    expect_ntips = 3
     assert count_tips(tree) == expect_ntips
-
 
 if __name__ == "__main__":
     test_two_tips()
