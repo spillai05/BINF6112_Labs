@@ -5,9 +5,10 @@ bug, and fix it here.
 """
 
 
-def count_tips(newick):
+def count_tips(newick: str = "((A,B),(C,D));") -> int:
     """The function returns the number of tips (leaf labels) in a Newick tree string.
        Input: the tree (a string)
-       Output: the
+       Output: the number of tips (an integer)
+       Example: the tree '(A,B);' has 2 tips
     """
-    return newick.count(",")     # BUG: this is off by one -- your tests should catch it
+    return newick.count(",") + 1    # BUG: this is off by one -- your tests should catch it
