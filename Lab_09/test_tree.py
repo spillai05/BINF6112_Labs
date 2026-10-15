@@ -5,22 +5,24 @@ from tree_tools import count_tips
 import sys
 
 def test_two_tips():
-    # TODO: assert count_tips("(A,B);") == 2
+    # assert count_tips("(A,B);") == 2
     tree = "(A, B);"
     ntips = count_tips(tree)
     assert count_tips(tree) == 2
 
 
 def test_four_tips():
-    # TODO: assert count_tips("((A,B),(C,D));") == 4
+    # assert count_tips("((A,B),(C,D));") == 4
     tree = "((A,B),(C,D));"
     expect_ntips = count_tips(tree)
     assert count_tips(tree) == expect_ntips
 
 
 def test_three_tips():
-    # TODO: assert count_tips("(A,(B,C));") == 3
-    pass
+    # assert count_tips("(A,(B,C));") == 3
+    tree = "(A,(B,C));"
+    expect_ntips = count_tips(tree)
+    assert count_tips(tree) == expect_ntips
 
 
 if __name__ == "__main__":
