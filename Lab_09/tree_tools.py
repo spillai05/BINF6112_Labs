@@ -14,9 +14,18 @@ def count_tips(newick: str = "((A,B),(C,D));") -> int:
     newick = newick.strip()
     if not newick:
         sys.stderr.write(f"Error! Empty Newick string.\n")
-        sys.exit(1)
+        return False
     elif newick.count(",") == 0:
         sys.stderr.write(f"Error! The tree {newick} has no commas.\n")
-        sys.exit(1)
+        return False
+    elif newick.count("(") == 0:
+        sys.stderr.write(f"Error! The tree {newick} has no open parenthesis.\n")
+        return False
+    elif newick.count(")") == 0:
+        sys.stderr.write(f"Error! The tree {newick} has no close parenthesis.\n")
+        return False
+    elif newick.count("(") != newick.count(")"):
+        sys.stderr.write(f"Error! The tree {newick} is unbalanced.\n")
+        return False
     else:
         return newick.count(",") + 1    # This is off by one -- your tests should catch it
