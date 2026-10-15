@@ -11,9 +11,13 @@ import argparse
 
 
 def main(path):
-    sys.stdout.write(f"atoms: {pdb_tools.count_atoms(path)}\n")
-    sys.stdout.write(f"chains: {pdb_tools.count_chains(path)}\n")
-    sys.stdout.write(f"residues: {pdb_tools.count_residues(path)}\n")
+    try:
+        sys.stdout.write(f"atoms: {pdb_tools.count_atoms(path)}\n")
+        sys.stdout.write(f"chains: {pdb_tools.count_chains(path)}\n")
+        sys.stdout.write(f"residues: {pdb_tools.count_residues(path)}\n")
+    except (FileNotFoundError, ValueError) as err:
+        sys.stderr.write(f"{err}\n")
+        sys.exit(1)
 
 
 # Check that file is being run with path argument

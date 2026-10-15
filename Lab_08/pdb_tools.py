@@ -5,7 +5,6 @@ real PDB files use fixed columns.)
 Field layout after line.split():
   [0]=ATOM  [1]=serial  [2]=atom  [3]=residue  [4]=chain  [5]=resSeq  ...
 """
-import sys
 import os
 
 def atom_records(path):
