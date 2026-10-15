@@ -19,6 +19,6 @@ def main(path):
 # Check that file is being run with path argument
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("-i", "--input", help="Path to pdb file (string)")
+    parser.add_argument("path", help="Path to pdb file (string)")
     args = parser.parse_args()
-    main(args.input)
+    main(args.path)
