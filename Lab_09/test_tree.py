@@ -4,6 +4,18 @@ Run with:   python3 test_tree.py      (or: pytest -q)
 from tree_tools import count_tips
 import sys
 
+def test_empty_tree():
+    # assert count_tips("(A,B);") == 2
+    tree = ""
+    ntips = count_tips(tree)
+    assert count_tips(tree) == False
+
+def test_empty_tree():
+    # assert count_tips("(A,B);") == 2
+    tree = "A"
+    ntips = count_tips(tree)
+    assert count_tips(tree) == False
+
 def test_two_tips():
     # assert count_tips("(A,B);") == 2
     tree = "(A, B);"
