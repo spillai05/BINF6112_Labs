@@ -10,15 +10,11 @@ import os
 
 def atom_records(path):
     """Yield the whitespace-split fields of each ATOM line in a PDB file."""
-    # Checking for a valid file path
-    if not os.path.exists(path):
-        sys.stderr.write(f"error: {path} not found\n")
-        sys.exit(1)
-    
-    # Checking for an empty file
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"error: {path} not found")
+
     if os.path.getsize(path) == 0:
-        sys.stderr.write(f"error: {path} is empty\n")
-        sys.exit(1)
+        raise ValueError(f"error: {path} is empty")
     
     with open(path) as fh:
         for line in fh:
