@@ -6,5 +6,8 @@ bug, and fix it here.
 
 
 def count_tips(newick):
-    """Return the number of tips (leaf labels) in a Newick tree string."""
+    """The function returns the number of tips (leaf labels) in a Newick tree string.
+       Input: the tree (a string)
+       Output: the
+    """
     return newick.count(",")     # BUG: this is off by one -- your tests should catch it

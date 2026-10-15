@@ -2,11 +2,13 @@
 Run with:   python3 test_tree.py      (or: pytest -q)
 """
 from tree_tools import count_tips
-
+import sys
 
 def test_two_tips():
     # TODO: assert count_tips("(A,B);") == 2
-    pass
+    tree = "(A, B);"
+    ntips = count_tips(tree)
+    assert count_tips(tree) == 2
 
 
 def test_four_tips():
