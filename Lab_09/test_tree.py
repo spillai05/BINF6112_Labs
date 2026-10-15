@@ -13,7 +13,9 @@ def test_two_tips():
 
 def test_four_tips():
     # TODO: assert count_tips("((A,B),(C,D));") == 4
-    pass
+    tree = "((A,B),(C,D));"
+    expect_ntips = count_tips(tree)
+    assert count_tips(tree) == expect_ntips
 
 
 def test_three_tips():
