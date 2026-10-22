@@ -16,14 +16,19 @@ def read_bases(path):
                 if not line.startswith(">"):
                     bases.extend(line.strip().upper())
     except OSError as e:
-        print(f"Error opening file: {e}")
+        sys.stdout.write(f"Error opening file: {e}\n")
         sys.exit(1)
     return bases
 
 
 def main(path):
     arr = np.array(read_bases(path))
-    count = 0
+
+    # Edge case: Empty file, header-only file, or no valid bases
+    if arr.size == 0:
+        sys.stdout.write("Error: No valid ACGT bases found in FASTA file.\n")
+        sys.exit(1)
+
     for base in "ACGT":
         # print "base: count" where count = number of elements of array (arr) equal to base
         count = int(np.sum(arr == base))
