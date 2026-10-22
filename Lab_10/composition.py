@@ -10,10 +10,14 @@ import argparse
 def read_bases(path):
     """Return a list of all sequence characters (headers removed, uppercased)."""
     bases = []
-    with open(path) as fh:
-        for line in fh:
-            if not line.startswith(">"):
-                bases.extend(line.strip().upper())
+    try:
+        with open(path) as fh:
+            for line in fh:
+                if not line.startswith(">"):
+                    bases.extend(line.strip().upper())
+    except OSError as e:
+        print(f"Error opening file: {e}")
+        sys.exit(1)
     return bases
 
 
@@ -32,6 +36,6 @@ def main(path):
 # Check that file is being run with path argument
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("path", help="Path to fasta file (string)")
+    parser.add_argument("path", help="Path to FASTA file (string)")
     args = parser.parse_args()
     main(args.path)
