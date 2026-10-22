@@ -2,6 +2,9 @@
 """Nucleotide composition across all sequences in a FASTA, using NumPy.
 Run: python3 composition.py data/sequences.fasta
 """
+#----------------AI Use Disclosure---------------------------------
+# Used Gemini, had a conversation. Prompts listed in AI disclosure.
+#------------------------------------------------------------------
 import sys
 import numpy as np
 import argparse
