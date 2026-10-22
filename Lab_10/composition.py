@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Nucleotide composition across all sequences in a FASTA, using NumPy.
-Complete each TODO. Run: python3 composition.py data/sequences.fasta
+Run: python3 composition.py data/sequences.fasta
 """
 import sys
 import numpy as np
@@ -20,13 +20,12 @@ def main(path):
     arr = np.array(read_bases(path))
     count = 0
     for base in "ACGT":
-        # TODO: print "base: count" where count = number of elements of arr equal to base
-        #       (use np.sum(arr == base) and convert to int)
+        # print "base: count" where count = number of elements of array (arr) equal to base
         count = int(np.sum(arr == base))
         print(f"{base}: {count}")    
-    # TODO: gc = fraction of arr that is G or C (np.isin(arr, ["G","C"]).mean())
+    # gc = fraction of arr that is G or C
     gc = float(np.isin(arr, ["G","C"]).mean())
-    # TODO: print f"GC fraction: {gc:.2f}"
+    # print the GC fraction as a float with 2 decimal places
     print(f"GC fraction: {gc:.2f}")
 
 
