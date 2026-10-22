@@ -4,6 +4,7 @@ Run: python3 composition.py data/sequences.fasta
 """
 import sys
 import numpy as np
+import argparse
 
 
 def read_bases(path):
@@ -28,6 +29,9 @@ def main(path):
     # print the GC fraction as a float with 2 decimal places
     print(f"GC fraction: {gc:.2f}")
 
-
+# Check that file is being run with path argument
 if __name__ == "__main__":
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", help="Path to fasta file (string)")
+    args = parser.parse_args()
+    main(args.path)
