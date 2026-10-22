@@ -1,0 +1,47 @@
+================================================================================
+AI ASSISTANCE DISCLOSURE STATEMENT
+================================================================================
+
+Course:     BINF 6112 / BINF 8112 — Programming II (Fall 2026)
+Assignment: Lab 10 — Nucleotide Composition with NumPy
+AI Tool:    Gemini
+Name:       Shanthi Pillai
+Date:       10/22/2026
+
+--------------------------------------------------------------------------------
+SUMMARY OF AI INTERACTION
+--------------------------------------------------------------------------------
+AI was used as an interactive thought partner to guide step-by-step problem 
+solving without receiving direct code answers. The AI provided conceptual 
+guidance on NumPy vectorization, helped construct defensive programming logic 
+(argparse, file error handling, zero-length checks, non-ACGT character filtering, 
+and sys.stderr output formatting), and performed code traces across various 
+FASTA edge cases.
+
+--------------------------------------------------------------------------------
+REPRESENTATIVE PROMPTS LOG
+--------------------------------------------------------------------------------
+1. "this is my lab that we are going to work on together. do not give me the 
+   answers directly and save representative prompts so I can create an ai 
+   disclosure at the end"
+2. "i need psuedocode for step 1"
+3. "it should all be vectorized though"
+4. [Shared screenshot of composition.py Step 1 implementation for review]
+5. "this good?" [Shared screenshot of full composition.py completion for final review]
+6. "ok now I need to cover all edge cases, such as an empty/improper fasta data 
+   file, wrong/nonexistent path to file, making sure I don't get any zerodivision 
+   errors or anything when calculating gc fraction, empty/improper arrays being 
+   fed to my function, etc."
+7. "and I want to use argparse to make a mandatory path argument with a help tag"
+8. "isn't the filter unnecessary because of 'for base in ACGT'"
+9. "did I cover all edge-cases?" [Shared screenshot of full script with defensive checks]
+10. "does this cover all edge cases? Can you run on different fasta files and 
+    see if anything crashes it or doesn't exit gracefully?"
+11. "how would my code work when I have two sequences but some of them contain 
+    invalid characters? I tried it and it still counted all the normal bases 
+    and computed a fraction, so is it counting the invalid characters as the total?"
+12. "ok what was the code for the filter again?"
+13. "anything I may have missed?" [Shared screenshot of updated composition.py script]
+14. "ok generate my ai disclosure as a txt file"
+
+================================================================================
