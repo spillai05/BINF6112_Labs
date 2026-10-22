@@ -18,10 +18,12 @@ def read_bases(path):
 
 def main(path):
     arr = np.array(read_bases(path))
+    count = 0
     for base in "ACGT":
         # TODO: print "base: count" where count = number of elements of arr equal to base
         #       (use np.sum(arr == base) and convert to int)
-        pass
+        count = int(np.sum(arr == base))
+        print(f"{base}: {count}")    
     # TODO: gc = fraction of arr that is G or C (np.isin(arr, ["G","C"]).mean())
     # TODO: print f"GC fraction: {gc:.2f}"
 
