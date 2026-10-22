@@ -1,0 +1,33 @@
+% Lab 10 --- Nucleotide Composition with NumPy
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../Private_Class_Common/preamble.tex}
+\shorttitle{Lab 10 -- NumPy composition}
+\title{Lab 10: Nucleotide Composition with NumPy}
+\date{Thu, Oct 22, 2026}
+\begin{document}
+
+\coursetitleframe{Lab 10}{Nucleotide Composition with NumPy}{Thu, Oct 22, 2026 \quad$\cdot$\quad Mini-Project 10}
+
+\begin{frame}{The task}
+Summarize the composition of a set of sequences with NumPy.
+\begin{itemize}
+  \item Count each base (A, C, G, T) across all sequences.
+  \item Report the overall GC fraction --- vectorized, no per-base loop.
+  \item The FASTA reader is provided.
+\end{itemize}
+\begin{block}{}\texttt{python3 composition.py data/sequences.fasta}\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Tips}
+\begin{lstlisting}[language=Python]
+arr = np.array(read_bases(path))
+count = int(np.sum(arr == 'G'))
+gc = np.isin(arr, ['G', 'C']).mean()
+\end{lstlisting}
+\end{frame}
+
+
+
+\labsubmitframe{Lab_10}
+
+\end{document}
