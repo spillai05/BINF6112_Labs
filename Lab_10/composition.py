@@ -25,7 +25,9 @@ def main(path):
         count = int(np.sum(arr == base))
         print(f"{base}: {count}")    
     # TODO: gc = fraction of arr that is G or C (np.isin(arr, ["G","C"]).mean())
+    gc = float(np.isin(arr, ["G","C"]).mean())
     # TODO: print f"GC fraction: {gc:.2f}"
+    print(f"GC fraction: {gc:.2f}")
 
 
 if __name__ == "__main__":
