@@ -16,35 +16,38 @@ def read_bases(path):
                 if not line.startswith(">"):
                     bases.extend(line.strip().upper())
     except OSError as e:
-        sys.stderr.write(f"Error opening file: {e}\n")
+        sys.stderr.write(f"Error opening or reading file {path}: {e}\n")
         sys.exit(1)
     return bases
 
 
 def main(path):
-    arr = np.array(read_bases(path))
+    bases_list = read_bases(path)
+    sys.stderr.write(f"List of bases:\n{bases_list}\n")
+    arr = np.array(bases_list)
+    sys.stderr.write(f"Numpy array of bases:\n{arr}\n")
 
     # Filter out non-ACGT characters so invalid characters don't dilute the GC fraction
-    valid_mask = np.isin(arr, ["A", "C", "G", "T"])
+    valid_mask = np.isin(arr, ["A", "C", "G", "T"]) # Very strict DNA filtering: only A, C, G, T are considered valid
     valid_arr = arr[valid_mask]
     
     # Edge case: Empty file or header-only file
     if valid_arr.size == 0:
-        sys.stderr.write("Error: No valid ACGT bases found in FASTA file.\n")
+        sys.stderr.write("Error: No valid ACGT entries found in FASTA file.\n")
         sys.exit(1)
 
     for base in "ACGT":
         # print "base: count" where count = number of elements of array (arr) equal to base
         count = int(np.sum(valid_arr == base))
-        print(f"{base}: {count}")    
+        sys.stdout.write(f"{base}: {count}\n")
     # gc = fraction of arr that is G or C
     gc = float(np.isin(valid_arr, ["G","C"]).mean())
     # print the GC fraction as a float with 2 decimal places
-    print(f"GC fraction: {gc:.2f}")
+    sys.stdout.write(f"GC fraction: {gc:.2f}\n")
 
 # Check that file is being run with path argument
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("path", help="Path to FASTA file (string)")
+    parser.add_argument("-i", "--input", help="Path to FASTA file", type=str, required=True)
     args = parser.parse_args()
-    main(args.path)
+    main(args.input)
