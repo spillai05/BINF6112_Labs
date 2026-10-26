@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Nucleotide composition across all sequences in a FASTA, using NumPy.
-Run: python3 composition.py data/sequences.fasta
+Run: python3 composition.py -i data/sequences.fasta
 """
 #----------------AI Use Disclosure---------------------------------
 # Used Gemini, had a conversation. Prompts listed in AI disclosure.
