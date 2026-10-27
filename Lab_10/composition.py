@@ -22,6 +22,9 @@ def read_bases(path: str) -> List[str]:
 
     Returns:
         List of upper-case sequence characters.
+    
+    Raises:
+        SystemExit: If the file cannot be opened or read.
     """
     bases: List[str] = []
     try:
