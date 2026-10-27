@@ -8,10 +8,13 @@ Run: python3 composition.py -i data/sequences.fasta
 # Used Gemini, had a conversation. Prompts listed in AI disclosure.
 # ------------------------------------------------------------------
 import argparse
+import os
 import sys
 from typing import Dict, List
 
 import numpy as np
+
+IUPAC = set("ACGTRYSWKMBDHVN")
 
 
 def read_bases(path: str) -> List[str]:
@@ -22,19 +25,58 @@ def read_bases(path: str) -> List[str]:
 
     Returns:
         List of upper-case sequence characters.
-    
-    Raises:
-        SystemExit: If the file cannot be opened or read.
     """
+    if not os.path.exists(path):
+        sys.stderr.write(f"Error: File '{path}' does not exist.\n")
+        sys.exit(1)
+
+    seen_ids = set()
     bases: List[str] = []
+    has_header = False
+    seq_len = 0
+
     try:
         with open(path) as fh:
             for line in fh:
-                if not line.startswith(">"):
-                    bases.extend(line.strip().upper())
+                line = line.strip()
+                if not line:
+                    continue
+                if line.startswith(">"):
+                    if has_header and seq_len == 0:
+                        sys.stderr.write("Error: Empty sequence found in FASTA.\n")
+                        sys.exit(1)
+                    has_header = True
+                    
+                    header_parts = line[1:].split()
+                    if not header_parts:
+                        sys.stderr.write("Error: FASTA header missing sequence ID.\n")
+                        sys.exit(1)
+                    seq_id = header_parts[0]
+
+                    if seq_id in seen_ids:
+                        sys.stderr.write(f"Error: Duplicate sequence ID '{seq_id}'.\n")
+                        sys.exit(1)
+                    seen_ids.add(seq_id)
+                    seq_len = 0
+                else:
+                    if not has_header:
+                        sys.stderr.write("Error: Invalid FASTA format (must start with header).\n")
+                        sys.exit(1)
+                    seq_bases = line.upper()
+                    if not set(seq_bases).issubset(IUPAC):
+                        sys.stderr.write("Error: Non-IUPAC nucleotide character found.\n")
+                        sys.exit(1)
+                    bases.extend(seq_bases)
+                    seq_len += len(seq_bases)
+
+        if not has_header or seq_len == 0:
+            sys.stderr.write("Error: FASTA file is invalid or last sequence is empty.\n")
+            sys.exit(1)
+
     except OSError as e:
         sys.stderr.write(f"Error opening or reading file {path}: {e}\n")
         sys.exit(1)
+
     return bases
 
 
