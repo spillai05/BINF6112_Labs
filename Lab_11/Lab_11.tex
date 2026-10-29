@@ -1,0 +1,33 @@
+% Lab 11 --- Alignment Conservation with NumPy
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../Private_Class_Common/preamble.tex}
+\shorttitle{Lab 11 -- NumPy conservation}
+\title{Lab 11: Alignment Conservation with NumPy}
+\date{Thu, Oct 29, 2026}
+\begin{document}
+
+\coursetitleframe{Lab 11}{Alignment Conservation with NumPy}{Thu, Oct 29, 2026 \quad$\cdot$\quad Mini-Project 11}
+
+\begin{frame}{The task}
+An alignment is a matrix --- summarize it by column.
+\begin{itemize}
+  \item Read the PHYLIP alignment into a NumPy matrix (rows = sequences).
+  \item Report conserved vs variable columns using \texttt{axis=0}.
+\end{itemize}
+\begin{block}{}\texttt{python3 conservation.py data/alignment.phy}\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Tips}
+\begin{lstlisting}[language=Python]
+mat = np.array([list(seq) for seq in seqs])
+cons = (mat == mat[0]).mean(axis=0)     # per column
+conserved = int((cons == 1.0).sum())
+variable = (np.where(cons < 1.0)[0] + 1).tolist()
+\end{lstlisting}
+\end{frame}
+
+
+
+\labsubmitframe{Lab_11}
+
+\end{document}
