@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Per-column conservation of a PHYLIP alignment, using NumPy.
-Complete each TODO. Run: python3 conservation.py data/alignment.phy
+Run: python3 conservation.py data/alignment.phy
 """
 import sys
 import numpy as np
