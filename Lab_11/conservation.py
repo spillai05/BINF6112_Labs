@@ -22,16 +22,15 @@ def read_phylip(path):
 def main(path):
     mat = np.array(read_phylip(path))
     n, cols = mat.shape
-    # TODO: cons = per-column fraction of rows equal to the first row
-    #       (compare mat == mat[0], then take the mean over axis 0)
+    # cons = per-column fraction of rows equal to the first row
     cons = (mat == mat[0]).mean(axis=0)
-    # TODO: conserved = number of columns whose conservation is exactly 1.0 (int)
-    # conserved = 
+    # conserved = number of columns whose conservation is exactly 1.0 (int)
+    conserved = int(cons == 1.0).sum()
     # TODO: variable = 1-based positions where cons < 1.0
     #       (np.where(cons < 1.0)[0] + 1, then .tolist())
     #variable =
     print(f"alignment: {n} sequences x {cols} columns")
-    # print(f"fully conserved columns: {conserved}")
+    print(f"fully conserved columns: {conserved}")
     #print(f"variable columns (1-based): {variable}")
 
 
