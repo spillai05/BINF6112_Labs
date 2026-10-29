@@ -25,13 +25,13 @@ def main(path):
     # cons = per-column fraction of rows equal to the first row
     cons = (mat == mat[0]).mean(axis=0)
     # conserved = number of columns whose conservation is exactly 1.0 (int)
-    conserved = int(cons == 1.0).sum()
-    # TODO: variable = 1-based positions where cons < 1.0
+    conserved = int((cons == 1.0).sum())
+    # variable = 1-based positions where cons < 1.0
     #       (np.where(cons < 1.0)[0] + 1, then .tolist())
-    #variable =
+    variable = (np.where(cons < 1.0)[0] + 1).tolist()
     print(f"alignment: {n} sequences x {cols} columns")
     print(f"fully conserved columns: {conserved}")
-    #print(f"variable columns (1-based): {variable}")
+    print(f"variable columns (1-based): {variable}")
 
 
 if __name__ == "__main__":
