@@ -27,7 +27,6 @@ def main(path):
     # conserved = number of columns whose conservation is exactly 1.0 (int)
     conserved = int((cons == 1.0).sum())
     # variable = 1-based positions where cons < 1.0
-    #       (np.where(cons < 1.0)[0] + 1, then .tolist())
     variable = (np.where(cons < 1.0)[0] + 1).tolist()
     print(f"alignment: {n} sequences x {cols} columns")
     print(f"fully conserved columns: {conserved}")
