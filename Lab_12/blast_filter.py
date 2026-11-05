@@ -5,6 +5,10 @@ Run: python3 blast_filter.py -i data/blast.tsv
 BLAST -outfmt 6 is tab-separated. Here the columns are:
   query, subject, evalue, pident
 """
+#----------------------------AI Use Disclosure---------------------------------
+# Used Gemini, had a conversation. Prompts listed in AI disclosure.
+# ------------------------------------------------------------------------------
+
 import argparse
 from pathlib import Path
 import sys
@@ -38,7 +42,7 @@ def main(path):
         best.to_csv("best_hits.csv")
 
         # Stretch goal 3: Report distinct queries to stderr (keeps stdout matching exact original output)
-        sys.stderr.write(f"distinct queries with hits: {len(best)}\n")
+        sys.stderr.write(f"distinct queries with significant hits: {len(best)}\n")
 
     except Exception as e:
         sys.exit(f"Error: Could not process file '{path}'. {e}")
