@@ -1,0 +1,58 @@
+================================================================================
+                           AI USE DISCLOSURE STATEMENT
+================================================================================
+
+Student/Author Name: Shanthi Pillai
+Date: November 5, 2026
+Course/Project Name: BINF 6112 - Lab 12
+AI Tool(s) Used: Google Gemini
+
+--------------------------------------------------------------------------------
+1. SUMMARY OF AI USE
+--------------------------------------------------------------------------------
+AI assistance was used to refactor a Python script (`blast_filter.py`) that filters
+BLAST tabular hit data using the pandas library.
+
+Key assistance areas included:
+  - Preserving existing variable logic (`hits`, `sig`, `best`) and comments.
+  - Adding CLI argument parsing via `argparse`.
+  - Implementing error handling for invalid or missing files using `pathlib.Path`
+    and `try/except` blocks.
+  - Implementing stretch goals: adding percent identity filtering (`pident >= 80`),
+    exporting results to a CSV file (`best_hits.csv`), and outputting auxiliary 
+    metrics to standard error (`sys.stderr`).
+
+--------------------------------------------------------------------------------
+2. REPRESENTATIVE PROMPTS USED
+--------------------------------------------------------------------------------
+Below are representative prompts submitted to the AI assistant during the session:
+
+Prompt 1 (Initial Refactoring Request):
+"how can i refactor the above code to do the following: 
+ - Also require percent identity >= 80.
+ - Write the best hits to a new CSV with to_csv.
+ - Report how many distinct queries had at least one significant hit.
+ as well as make sure that the code rejects invalid files with a helpful message?"
+
+Prompt 2 (Exact Formatting Alignment):
+"it should match the current output of the code I already gave exactly"
+
+Prompt 3 (Argument Parsing & Keeping Simple):
+"import sys; import pandas as pd; import argparse... this is my current code, keep the stretch goal code simple and I'll evaluate it"
+
+Prompt 4 (Flexible File Structure):
+"well what if the blast file had more than 4 columns? the refactoring stretch goals mustnt be too strict"
+
+Prompt 5 (Output Separation & Comment Preservation):
+"I want you to write the extra stretch goal print to stderr so they aren't technically printed with the expected output" / "keep the comments I already had too"
+
+--------------------------------------------------------------------------------
+3. AUTHOR ACKNOWLEDGMENT & STATEMENT OF INTEGRITY
+--------------------------------------------------------------------------------
+I confirm that I reviewed, tested, and understood all code generated with the
+assistance of the AI tool. The underlying algorithmic logic and data operations 
+were audited to ensure compliance with the original assignment requirements.
+
+Signature/Name: Shanthi Pillai
+Date: November 5, 2026
+================================================================================
