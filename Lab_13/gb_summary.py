@@ -3,6 +3,10 @@
 In Colab or a fresh machine you may need: pip install biopython
 Run: python3 gb_summary.py data/sample.gb data/tree.nex
 """
+#---------------------------AI Use Disclosure---------------------------------
+# Used Gemini to assist with debugging and stretch goals. Had a conversation.
+# Prompts listed in disclosure file.
+#-----------------------------------------------------------------------------
 import argparse
 import os
 import sys
