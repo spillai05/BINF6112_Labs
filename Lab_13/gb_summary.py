@@ -17,7 +17,7 @@ def main(gb_path, tree_path):
     print(f"CDS features: {len(cds)}")
     tree = Phylo.read(tree_path, "nexus")
     # TODO: taxa = number of tips in the tree (tree.count_terminals())
-    taxa =
+    taxa = tree.count_terminals()
     print(f"tree taxa: {taxa}")
 
 
