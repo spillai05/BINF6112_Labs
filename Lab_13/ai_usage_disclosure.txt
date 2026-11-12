@@ -1,0 +1,17 @@
+AI Usage Disclosure
+
+Student Name: Shanthi Pillai
+Course / Assignment: BINF 6112 - Lab 13
+Date: November 12, 2026
+AI Tool Used: Google Gemini
+
+Purpose & Scope of Use:
+I used Google Gemini as a debugging and coding assistant for gb_summary.py after completing the core assignment TODOs (SeqIO and Phylo parsing). Specifically, I used the tool to troubleshoot a ModuleNotFoundError for Biopython, implement the optional stretch goals (extracting CDS gene names, sequence length, and tree tip names), direct stretch-goal output to sys.stderr.write() so standard output remained unaffected, and add argparse with file-existence checks (sys.exit(1)). All code was reviewed, tested locally against data/sample.gb and data/tree.nex, and verified to match assignment requirements.
+
+Representative Prompts:
+1. "why am I getting an error that bio is giving a module not found error"
+2. "Stretch goals (optional): List the gene names of the CDS features (feature.qualifiers['gene']), Print the length of the GenBank sequence, Print the tip names of the tree ([t.name for t in tree.get_terminals()]). These are the stretch goals, can you help me complete them?"
+3. "wait I need to print them to stderr so it doesn't interfere with my current expected output"
+4. "but i want it to be sys.stderr.write rather than file = sys.stderr"
+5. "okay i need to use argparse in main to check the file path is valid"
+6. "can you add a thing in the main function to check for a valid file path and sys exit"
