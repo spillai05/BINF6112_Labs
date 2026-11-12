@@ -10,7 +10,7 @@ from Bio import SeqIO, Phylo
 def main(gb_path, tree_path):
     record = SeqIO.read(gb_path, "genbank")
     # TODO: organism = record.annotations.get("organism", "unknown")
-    organism =
+    organism = record.annotations.get("organism", "unknown")
     # TODO: cds = list of features whose .type == "CDS"
     cds =
     print(f"organism: {organism}")
