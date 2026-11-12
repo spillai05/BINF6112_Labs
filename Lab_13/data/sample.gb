@@ -1,0 +1,24 @@
+LOCUS       TEST001                   40 bp    DNA     linear   UNK 01-JAN-1980
+DEFINITION  Escherichia coli test record.
+ACCESSION   TEST001
+VERSION     TEST001
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  Escherichia coli
+            .
+FEATURES             Location/Qualifiers
+     source          1..40
+                     /organism="Escherichia coli"
+     gene            1..20
+                     /gene="geneA"
+     CDS             1..20
+                     /gene="geneA"
+                     /product="protein A"
+     gene            21..40
+                     /gene="geneB"
+     CDS             21..40
+                     /gene="geneB"
+                     /product="protein B"
+ORIGIN
+        1 atgcatgcat atgcatgcat atgcatgcat atgcatgcat
+//
