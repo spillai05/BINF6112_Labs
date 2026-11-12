@@ -12,7 +12,7 @@ def main(gb_path, tree_path):
     # TODO: organism = record.annotations.get("organism", "unknown")
     organism = record.annotations.get("organism", "unknown")
     # TODO: cds = list of features whose .type == "CDS"
-    cds =
+    cds = [feature for feature in record.features if feature.type == "CDS"]
     print(f"organism: {organism}")
     print(f"CDS features: {len(cds)}")
     tree = Phylo.read(tree_path, "nexus")
