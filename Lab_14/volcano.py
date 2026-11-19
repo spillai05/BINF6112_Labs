@@ -20,10 +20,10 @@ def main(path):
     df = pd.read_csv(path)
     sig = df["padj"] < 0.05
     fig, ax = plt.subplots()
-    # scatter the non-significant points df.loc[~sig, "log2fc"] vs df.loc[~sig, "neglog10p"]
+    # Scatter the non-significant points df.loc[~sig, "log2fc"] vs df.loc[~sig, "neglog10p"]
     #       in color "grey" with label "ns"
     ax.scatter(df.loc[~sig, "log2fc"], df.loc[~sig, "neglog10p"], color="grey", label="ns")
-    # scatter the significant points df.loc[sig, "log2fc"] vs df.loc[sig, "neglog10p"]
+    # Scatter the significant points df.loc[sig, "log2fc"] vs df.loc[sig, "neglog10p"]
     #       in color "crimson" with label "significant"
     ax.scatter(df.loc[sig, 'log2fc'], df.loc[sig, 'neglog10p'],
                     color='crimson', label='significant')
@@ -32,7 +32,7 @@ def main(path):
     ax.set_title("Volcano Plot")
     ax.axhline(1.301, color="black", linestyle="--")
     
-    # set the x-axis label to "log2 fold change"  (ax.set_xlabel(...))
+    # Set the x-axis label to "log2 fold change"  (ax.set_xlabel(...))
     ax.set_xlabel('log2 fold change')
     ax.set_ylabel("-log10(p)")
     ax.legend()
