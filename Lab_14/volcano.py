@@ -28,7 +28,7 @@ def main(path):
     ax.scatter(df.loc[sig, 'log2fc'], df.loc[sig, 'neglog10p'],
                     color='crimson', label='significant')
 
-    # 1. Title & horizontal significance threshold (-log10(0.05) ≈ 1.301)
+    # Stretch goal 1: Title & horizontal significance threshold (-log10(0.05) ≈ 1.301)
     ax.set_title("Volcano Plot")
     ax.axhline(1.301, color="black", linestyle="--")
     
@@ -36,7 +36,10 @@ def main(path):
     ax.set_xlabel('log2 fold change')
     ax.set_ylabel("-log10(p)")
     ax.legend()
-    fig.savefig("volcano.png", dpi=150)
+    
+    # Stretch goal 3: Save at 300 dpi
+    fig.savefig("volcano.png", dpi=300)
+    
     print(f"significant genes: {int(sig.sum())}")
     print("saved volcano.png")
 
