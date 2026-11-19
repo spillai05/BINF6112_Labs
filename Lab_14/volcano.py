@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Make a volcano plot from an expression table and save it as volcano.png.
-Complete each TODO. Run: python3 volcano.py data/expression.csv
+Run: python3 volcano.py data/expression.csv
 """
 import sys
+import argparse
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")               # save to a file without a display
@@ -28,4 +29,9 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser(
+            description="Create a volcano plot from an expression table."
+        )
+    parser.add_argument("path", help="Path to the expression CSV file.")
+    args = parser.parse_args()
+    main(args.path)
