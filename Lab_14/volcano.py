@@ -19,7 +19,7 @@ def main(path):
     ax.scatter(df.loc[sig, 'log2fc'], df.loc[sig, 'neglog10p'],
                     color='crimson', label='significant')
     # TODO: set the x-axis label to "log2 fold change"  (ax.set_xlabel(...))
-    ax.set_xlabel("log2 fold change")
+    ax.set_xlabel('log2 fold change')
     ax.set_ylabel("-log10(p)")
     ax.legend()
     fig.savefig("volcano.png", dpi=150)
