@@ -27,6 +27,11 @@ def main(path):
     #       in color "crimson" with label "significant"
     ax.scatter(df.loc[sig, 'log2fc'], df.loc[sig, 'neglog10p'],
                     color='crimson', label='significant')
+
+    # 1. Title & horizontal significance threshold (-log10(0.05) ≈ 1.301)
+    ax.set_title("Volcano Plot")
+    ax.axhline(1.301, color="black", linestyle="--")
+    
     # set the x-axis label to "log2 fold change"  (ax.set_xlabel(...))
     ax.set_xlabel('log2 fold change')
     ax.set_ylabel("-log10(p)")
