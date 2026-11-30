@@ -1,51 +1,33 @@
-# Lab 01 — FASTA Statistics from the Shell
+# Lab 01: FASTA statistics with Bash
 
-**BINF 6112 / BINF 8112 — Programming II · Fall 2026**
-**Thursday, August 20, 2026 · Mini-Project 01 · in-person, 5:30–6:45 PM**
+**Course context:** BINF 6112 / BINF 8112, Programming II  
+**Topic:** Shell scripting and command-line text processing
 
-A colleague hands you a FASTA file and asks: *"How many sequences, and how big?"* In
-this lab you write a small shell script that answers that in seconds — the kind of quick
-sanity check that happens constantly in a bioinformatics lab.
+## Overview
 
-This is designed to be completed in **about 30 minutes**. It is done **in person** during
-the lab session. It uses this week's material (Class 02: the shell).
+FASTA stores biological sequences as records whose header lines begin with >. This exercise uses standard shell tools to report the number of records, total sequence length, G/C base count, and sequence identifiers. These are common first-pass checks before downstream sequence analysis.
 
-## Set up your lab workspace (do this once, today)
+## Contents
 
-All of your labs this semester live in one place:
+- `fasta_stats.sh`: Bash summary script.
+- `data/sample.fasta`: sample nucleotide FASTA.
+- `expected_output.txt`: reference output.
 
-1. Create a **private** repository on **GitHub or GitLab** (e.g. `binf6112-labs`).
-2. Clone it to your computer. **Windows users: do everything inside WSL** (the Windows
-   Subsystem for Linux) so your shell matches everyone else's.
-3. Make one subdirectory per lab. For today, copy this `Lab_01/` folder into your repo.
-4. Commit as you work: `git add -A && git commit -m "Lab 01: FASTA stats"`.
+## Requirements
 
-## What is in this folder
+Bash and standard Unix utilities: `grep`, `tr`, `wc`, and `sed`. On Windows, use WSL.
 
-- `fasta_stats.sh` — **the template you complete.** It has `# TODO` lines with hints.
-- `data/sample.fasta` — the input file to test against.
-- `expected_output.txt` — what your finished script should print for the sample file.
-- `Lab_01.pdf` — the slides used to introduce the activity.
-- `README.md` — this file.
+## Run
 
-## The task
-
-Complete `fasta_stats.sh` so that, given a FASTA file, it prints:
-
-1. the **number of sequences**,
-2. the **total number of bases** (all sequence characters),
-3. the number of **G or C bases**, and
-4. the list of **sequence IDs** (header lines without the leading `>`).
-
-Run it from the terminal:
+From this directory:
 
 ```bash
-bash fasta_stats.sh data/sample.fasta
+`bash fasta_stats.sh data/sample.fasta`
 ```
 
-Your output should match `expected_output.txt`:
+## Expected output
 
-```
+```text
 sequences: 4
 total bases: 70
 GC bases: 36
@@ -56,64 +38,30 @@ seq3 partial
 seq4 short
 ```
 
-## Tips
+Compare the program's standard output with `expected_output.txt` where applicable.
 
-You do **not** need a full program — combine small tools with pipes (Class 02):
+## Method
 
-| Need | Tool |
-| --- | --- |
-| count header lines | `grep -c '^>' "$FILE"` |
-| everything except headers | `grep -v '^>' "$FILE"` |
-| delete newlines | `tr -d '\n'` |
-| count characters | `wc -c` |
-| keep only G/C | `tr -cd 'GCgc'` |
-| strip the leading `>` | `sed 's/^>//'` |
+Counts header lines, removes headers and newline characters before measuring sequence length, retains G/C characters case-insensitively, and prints headers without the leading >.
 
-Build it one line at a time: run each command in the terminal on `data/sample.fasta`
-first, confirm it does what you expect, then paste it into the script.
+## Optional extensions and additional tests
 
-## Stretch goals (optional)
+- Calculate GC percentage or fraction.
+- Handle missing input files with an error on standard error and a non-zero exit status.
+- Make the script executable and run it directly.
 
-- Report the **GC fraction** as a percentage.
-- Handle a **missing file** gracefully: print an error to stderr and exit non-zero.
-- Make the script **executable** (`chmod u+x fasta_stats.sh`) and run it as
-  `./fasta_stats.sh data/sample.fasta`.
+## Data, reproducibility, and limitations
 
-## How to submit
+The data included in this folder: **sample.fasta**.
 
-- Keep your work in your **private repo**, in the `Lab_01/` subdirectory.
-- **On Canvas:** compress the `Lab_01/` directory as a `.zip` and upload it.
-- Keep your repository — you may be asked to show your GitLab/GitHub work at the end of
-  the term to help with your final grade.
+The bundled FASTA is a small reproducible example. The script counts sequence characters and does not validate biological alphabet conventions.
 
-## How this lab is graded
+## Citation and reuse
 
-Grading uses the **course rubric** (`Private_Documents/rubrics.xlsx`). Each criterion is
-scored **Exemplary (4) · Proficient (3) · Needs Improvement (2) · Unsatisfactory (1) ·
-Fail (0)**. This lab is assessed on the criteria below; the others are marked N/A and do
-not count toward this lab's percentage.
+For the original code in this lab, cite **Shanthi Pillai, BINF 6112 Bioinformatics Programming Labs** and link to https://github.com/spillai05/BINF6112_Labs. The repository-level `CITATION.cff` contains citation metadata; see the repository-level `LICENSE` for software licensing.
 
-| Criterion (SLO) | What is being observed here |
-| --- | --- |
-| **Problem-Solving Approach** (SLO 1) | Did you use the right shell tools for each statistic (e.g. `grep -c` for a count, `tr`/`wc` for characters) rather than a convoluted workaround? |
-| **Correctness or Functionality** (SLO 2) | Does the script run from the terminal and produce output matching `expected_output.txt` on the sample file? |
-| **Code/Pseudocode Quality** (SLO 1) | Is the script readable — a clear shebang, sensible variable names, one statistic per line? |
-| **Documentation** (SLO 3) | Are the non-obvious commands briefly commented so a reader understands what each pipe does? |
+Sample data, course materials, and other third-party content may have separate owners or reuse terms. The repository license does not override those terms.
 
-**How to earn points**
+## Reproducibility
 
-- **Exemplary / Proficient:** the script runs from the terminal, output matches the
-  expected output, each statistic uses an appropriate tool, and the code is clean and
-  commented. Committing your work to your repo as you go is part of good practice.
-
-**How to lose points**
-
-- **Needs Improvement:** the script mostly works but has a wrong statistic, an
-  awkward/over-complicated approach, unclear code, or missing comments.
-- **Unsatisfactory:** the script does not run from the terminal, or the output is largely
-  incorrect.
-- **Fail:** nothing is delivered, or the submission does not match the assignment.
-
-> Not every criterion applies to every lab. This one is about doing a common task
-> **correctly, simply, and readably** from the terminal. Efficiency and formal testing
-> (the other rubric criteria) are emphasized in later labs.
+Run the command from the lab directory so the relative paths resolve. Compare the result with the included `expected_output.txt` when provided.
