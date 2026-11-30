@@ -1,281 +1,172 @@
-# Lab Code Repository
+# BINF 6112 Bioinformatics Programming Labs
 
-This repository contains my original code and work from programming and bioinformatics labs. It includes Python scripts, Bash/Linux commands, Git exercises, command-line argument handling, and bioinformatics data-processing exercises completed throughout the course.
+A collection of 14 programming and bioinformatics lab exercises completed for BINF 6112 / BINF 8112. The repository demonstrates practical programming workflows for working with biological sequence data, genome annotations, genetic variants, protein structures, phylogenetic trees, BLAST results, and gene-expression data.
 
-## Table of Contents
+The exercises progress from shell scripting and basic Python to reusable modules, testing, NumPy-based analysis, pandas data processing, Biopython, and scientific visualization.
 
-- [Project Overview](#project-overview)
-- [Requirements and Dependencies](#requirements-and-dependencies)
-- [Installation](#installation)
-- [How to Run the Code](#how-to-run-the-code)
-- [Example Invocations](#example-invocations)
-- [Project Structure](#project-structure)
-- [Tests and Examples](#tests-and-examples)
-- [Contribution Guidelines](#contribution-guidelines)
-- [Versioning](#versioning)
-- [Citation](#citation)
-- [Accessibility](#accessibility)
-- [License](#license)
-- [Contact](#contact)
+**Author:** Shanthi Pillai  
+**Repository:** https://github.com/spillai05/BINF6112_Labs
 
-## Project Overview
+## Repository contents
 
-### What This Project Does
-
-This repository organizes and documents original lab code developed for programming and bioinformatics coursework. The code demonstrates fundamental programming, command-line, version-control, and bioinformatics skills.
-
-### Why This Project Is Useful
-
-The repository provides a centralized, reproducible collection of lab exercises and examples that demonstrate:
-
-- Python programming and scripting
-- Bash/Linux command-line tools
-- Git and version control
-- Command-line arguments using `argparse` and `sys.argv`
-- Standard output and error handling using `stdout` and `stderr`
-- Biological sequence processing
-- Common bioinformatics file formats and data-processing tasks
-
-## Requirements and Dependencies
-
-The repository primarily uses Python's standard library and Bash/Linux command-line tools. No external Python packages are required unless a specific lab states otherwise.
-
-| Requirement / Dependency | Version | Purpose |
+| Lab | Topic | Main program / files |
 |---|---|---|
-| Python | 3.10 or later | Running Python scripts |
-| Bash | Bash 4+ recommended | Running shell commands and Bash scripts |
-| Git | 2.0+ recommended | Version control and repository management |
-| `argparse` | Python standard library | Parsing command-line arguments |
-| `sys` | Python standard library | Command-line arguments, standard output/error, and exit codes |
-| `os` | Python standard library | File and directory operations when used by a lab |
-| Linux-compatible terminal | Required for Bash labs | Running command-line exercises |
+| [Lab 01](Lab_01/) | FASTA statistics with shell tools | `fasta_stats.sh` |
+| [Lab 02](Lab_02/) | FASTQ read quality control | `fastq_qc.py` |
+| [Lab 03](Lab_03/) | Counting GFF3 annotation features | `gff_count.py` |
+| [Lab 04](Lab_04/) | Summarizing variants in VCF files | `vcf_summary.py` |
+| [Lab 05](Lab_05/) | Refactoring and summarizing BED intervals | `bed_summary.py` |
+| [Lab 06](Lab_06/) | Filtering and summarizing gene tables | `gene_filter.py` |
+| [Lab 07](Lab_07/) | FASTA parsing with a SequenceRecord class | `seqrecord.py` |
+| [Lab 08](Lab_08/) | Summarizing protein structures in PDB format | `main.py`, `pdb_tools.py` |
+| [Lab 09](Lab_09/) | Newick phylogenetic tree tip counting and tests | `tree_tools.py`, `test_tree.py` |
+| [Lab 10](Lab_10/) | Nucleotide composition and GC fraction | `composition.py` |
+| [Lab 11](Lab_11/) | Per-column conservation in a PHYLIP alignment | `conservation.py` |
+| [Lab 12](Lab_12/) | Filtering BLAST tabular results | `blast_filter.py` |
+| [Lab 13](Lab_13/) | GenBank record and Nexus tree summaries | `gb_summary.py` |
+| [Lab 14](Lab_14/) | Differential-expression volcano plot | `volcano.py` |
 
-### Python Dependencies
+Each lab directory contains its own README with the biological context, input files, execution instructions, and expected output where provided. Sample data and expected-output text files are included in the corresponding lab folders.
 
-The Python scripts use modules from the Python standard library where applicable. Standard-library modules do not require separate installation with `pip`.
+## Biological context
 
-For example:
+The exercises use common bioinformatics formats and analysis tasks:
 
-```python
-import argparse
-import sys
-```
+- **Sequence data:** FASTA and FASTQ files for sequence statistics, read-quality summaries, and nucleotide composition.
+- **Genome annotations and variants:** GFF3, BED, and VCF files for feature counting, interval summaries, and variant classification.
+- **Protein and structural biology:** PDB files for atom, chain, and residue counts.
+- **Evolution and phylogenetics:** Newick and Nexus trees, plus PHYLIP alignments, for counting taxa and measuring sequence conservation.
+- **Sequence similarity and gene expression:** BLAST tabular output and expression tables for hit filtering and volcano-plot visualization.
 
-If an individual lab contains an additional third-party dependency, that dependency should be installed according to the instructions provided in that lab.
+These are small instructional examples intended to demonstrate computational methods. They are not clinical tools or production-grade analysis pipelines.
+
+## Requirements
+
+- Python **3.10 or later**
+- Bash for Lab 01 (a Linux or WSL terminal is recommended)
+- Git for cloning and version control
+
+The Python standard library is used by several labs. The third-party Python packages required by the scripts in this repository are:
+
+| Package | Used in | Purpose |
+|---|---|---|
+| NumPy | Labs 10–11 | Array-based nucleotide and alignment calculations |
+| pandas | Labs 12 and 14 | Reading and processing tabular data |
+| Matplotlib | Lab 14 | Generating the volcano plot |
+| Biopython | Lab 13 | Reading GenBank records and Nexus phylogenetic trees |
+
+The package list is maintained in [`requirements.txt`](requirements.txt) and [`environment.yml`](environment.yml).
 
 ## Installation
 
-### 1. Install Python
+### Option 1: Conda (recommended)
 
-Install Python 3.10 or later and verify the installation:
+From the repository root, create the environment:
 
 ```bash
-python --version
+conda env create -f environment.yml
+conda activate binf6112
 ```
 
-or:
+### Option 2: Python virtual environment and pip
+
+Create and activate a virtual environment:
 
 ```bash
-python3 --version
-```
-
-### 2. Install Git
-
-Verify that Git is installed:
-
-```bash
-git --version
-```
-
-### 3. Clone the Repository
-
-Clone the repository from GitHub:
-
-```bash
-git clone <repository-url>
-```
-
-Move into the repository:
-
-```bash
-cd <repository-directory>
-```
-
-### 4. Optional: Create a Python Virtual Environment
-
-A virtual environment can be used to isolate Python dependencies:
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Linux/macOS:
-
-```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Activate it on Windows PowerShell:
+On Windows PowerShell, activate it with:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-No additional packages are required for the standard-library Python scripts in this repository.
-
-## How to Run the Code
-
-Navigate to the directory containing the lab you want to run.
-
-For a Python script without command-line arguments:
+Install the dependencies:
 
 ```bash
-python script.py
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-For a Python script that accepts an input file:
+## Running the labs
+
+Clone the repository and move into the lab directory you want to run:
 
 ```bash
-python script.py --input data.txt
+git clone https://github.com/spillai05/BINF6112_Labs.git
+cd BINF6112_Labs
+cd Lab_02
+python3 fastq_qc.py data/reads.fastq
 ```
 
-For a Bash script:
+The following commands illustrate how to run the programs from their respective lab directories:
+
+| Lab | Example command |
+|---|---|
+| 01 | `bash fasta_stats.sh data/sample.fasta` |
+| 02 | `python3 fastq_qc.py data/reads.fastq` |
+| 03 | `python3 gff_count.py data/annotations.gff3` |
+| 04 | `python3 vcf_summary.py data/variants.vcf` |
+| 05 | `python3 bed_summary.py data/regions.bed` |
+| 06 | `python3 gene_filter.py data/genes.csv` |
+| 07 | `python3 seqrecord.py data/sequences.fasta` |
+| 08 | `python3 main.py data/structure.pdb` |
+| 09 | `python3 test_tree.py` |
+| 10 | `python3 composition.py --input data/sequences.fasta` |
+| 11 | `python3 conservation.py data/alignment.phy` |
+| 12 | `python3 blast_filter.py data/blast.tsv` |
+| 13 | `python3 gb_summary.py data/sample.gb data/tree.nex` |
+| 14 | `python3 volcano.py data/expression.csv` |
+
+Run each command after changing into its corresponding `Lab_XX` directory. Check that lab's README for input-format details, options, and expected output. Some scripts write output files, such as `best_hits.csv` or `volcano.png`, to the current working directory.
+
+## Testing and expected results
+
+Where supplied, each lab includes an `expected_output.txt` file. Run the program using the sample input described in that lab's README and compare its output with the expected results.
+
+Lab 09 includes unit tests for the Newick tip-counting function. From the `Lab_09` directory, run:
 
 ```bash
-bash script.sh
+python3 test_tree.py
 ```
 
-For command-line exercises, run the commands from a Bash/Linux-compatible terminal.
-
-The exact input files and command-line arguments vary by lab. Check the relevant lab directory for lab-specific instructions.
-
-## Example Invocations
-
-### Python Script
+If pytest is installed, the tests can also be run with:
 
 ```bash
-python script.py --input example.txt
+python3 -m pytest -q
 ```
 
-Expected output:
+## Reproducibility and FAIR practices
 
-```text
-[Expected output for the selected lab]
-```
+This repository supports reproducibility and reuse by:
 
-### Bash Script
+- organizing exercises and sample inputs into clearly named lab directories;
+- documenting the purpose, input files, commands, and expected results for each exercise;
+- listing external Python dependencies in machine-readable environment files;
+- tracking changes through Git and GitHub;
+- providing citation metadata in `CITATION.cff`;
+- planning a versioned archival release through Zenodo so a DOI can be assigned.
 
-```bash
-bash script.sh
-```
-
-Expected output:
-
-```text
-[Expected output for the selected lab]
-```
-
-These examples demonstrate the general execution format. Individual labs may require different filenames, arguments, or expected outputs.
-
-## Project Structure
-
-```text
-.
-├── Lab1/
-│   └── ...
-├── Lab2/
-│   └── ...
-├── Lab3/
-│   └── ...
-├── Lab4/
-│   └── ...
-├── Lab5/
-│   └── ...
-├── README.md
-└── LICENSE
-```
-
-Each lab directory contains the code and supporting files associated with that lab.
-
-## Tests and Examples
-
-Where applicable, example input files are provided within the corresponding lab directory.
-
-To test a script:
-
-1. Navigate to the appropriate lab directory.
-2. Run the script using the documented command.
-3. Compare the program output with the expected output for the exercise.
-
-Example:
-
-```bash
-python script.py --input example.txt
-```
-
-If a lab includes specific test files or test instructions, those instructions take precedence over the general example above.
-
-## Contribution Guidelines
-
-This repository primarily contains coursework and original lab implementations.
-
-If changes or suggestions are proposed:
-
-- Preserve the existing organization of the repository.
-- Clearly describe the purpose of the change.
-- Do not remove or modify original work without documenting the change.
-- Follow standard Python and Bash formatting conventions.
-- Do not commit passwords, API keys, access tokens, or other sensitive information.
-- Follow applicable course collaboration and academic-integrity policies.
-
-## Versioning
-
-Repository changes are tracked using Git.
-
-Major milestones may be identified using Git commits and GitHub releases. Version tags may follow the format:
-
-```text
-v1.0.0
-v1.1.0
-v2.0.0
-```
-
-The initial archived version of the repository can be identified through its GitHub release and associated DOI when available.
+The repository's DOI will be added here and to `CITATION.cff` after the Zenodo archive is created. A DOI is not assigned yet.
 
 ## Citation
 
-If you use or reference this repository, please cite the repository and credit the original author.
+Please cite this repository and credit the author when referencing or reusing the original work.
 
-**Author:** Shanthi Pillai
+**Author:** Shanthi Pillai  
+**Repository:** https://github.com/spillai05/BINF6112_Labs  
+**DOI:** To be added after Zenodo archival.
 
-**Repository:** `https://github.com/spillai05/BINF6112_Labs`
+GitHub also reads the structured citation information in [`CITATION.cff`](CITATION.cff).
 
-**DOI:** `<Zenodo DOI, once available>`
+## License and third-party materials
 
-A `CITATION.cff` file may also be included in the repository to provide structured citation information.
+Original code and documentation authored for this repository are licensed under the [MIT License](LICENSE).
 
-## Accessibility
+Some lab prompts, course slides, sample datasets, and other supplied materials may be owned by the course instructor, institution, or another third party. The MIT License does not override any separate rights or terms that apply to those materials. Check the relevant source and permissions before redistributing them.
 
-This README uses descriptive headings, lists, tables, code blocks, and plain-language instructions to make the repository easier to navigate.
+## Acknowledgments
 
-Images added to the repository should include descriptive alternative text where supported. Code examples are provided in copy-and-paste-friendly blocks.
-
-## License
-
-This repository is licensed under the **Non-Commercial Educational License**.
-
-You may view, copy, modify, and use the code for personal, educational, research, and other non-commercial purposes.
-
-Commercial use, including use in a commercial product, service, business, or other revenue-generating activity, requires prior written permission from the author.
-
-If you use or adapt substantial portions of the code, please credit the original author and provide a link to this repository.
-
-See the [LICENSE](LICENSE) file for the complete license terms.
-
-## Contact
-
-**Author:** Shanthi Pillai
-
-**Email:** shanthi.pillai@icloud.com
-
-**GitHub:** spillai05
+These exercises were completed as part of BINF 6112 / BINF 8112 bioinformatics programming coursework. Individual lab folders retain their relevant instructional context and AI-use disclosures where provided.
