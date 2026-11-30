@@ -16,6 +16,10 @@ import numpy as np
 
 IUPAC = set("ACGTRYSWKMBDHVN")
 
+def rna_to_dna(sequence: str) -> str:
+    """Convert RNA uracil (U) to DNA thymine (T)."""
+    return sequence.replace("U", "T")
+
 
 def read_bases(path: str) -> List[str]:
     """Read sequence bases from a FASTA file, skipping headers.
@@ -62,7 +66,7 @@ def read_bases(path: str) -> List[str]:
                     if not has_header:
                         sys.stderr.write("Error: Invalid FASTA format (must start with header).\n")
                         sys.exit(1)
-                    seq_bases = line.upper()
+                    seq_bases = rna_to_dna(line.upper())
                     if not set(seq_bases).issubset(IUPAC):
                         sys.stderr.write("Error: Non-IUPAC nucleotide character found.\n")
                         sys.exit(1)
@@ -81,7 +85,7 @@ def read_bases(path: str) -> List[str]:
 
 
 def filter_valid_bases(arr: np.ndarray) -> np.ndarray:
-    """Filter non-ACGT characters and validate that valid bases exist.
+    """Filter non-ACGT characters and report excluded bases.
 
     Args:
         arr: Array containing raw sequence characters.
@@ -91,6 +95,12 @@ def filter_valid_bases(arr: np.ndarray) -> np.ndarray:
     """
     valid_mask = np.isin(arr, ["A", "C", "G", "T"])
     valid_arr = arr[valid_mask]
+
+    ambiguous_count = arr.size - valid_arr.size
+    if ambiguous_count > 0:
+        sys.stderr.write(
+            f"Warning: {ambiguous_count} ambiguous nucleotide(s) excluded.\n"
+        )
 
     if valid_arr.size == 0:
         sys.stderr.write("Error: No valid ACGT entries found in FASTA file.\n")
@@ -145,10 +155,8 @@ def main(path: str) -> None:
         path: Path to the FASTA input file.
     """
     bases_list = read_bases(path)
-    sys.stderr.write(f"List of bases:\n{bases_list}\n")
 
     arr = np.array(bases_list)
-    sys.stderr.write(f"Numpy array of bases:\n{arr}\n")
 
     valid_arr = filter_valid_bases(arr)
     base_counts = compute_base_counts(valid_arr)
