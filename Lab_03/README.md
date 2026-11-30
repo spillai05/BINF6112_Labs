@@ -1,96 +1,63 @@
-# Lab 03 — Counting Features in a GFF3 Annotation
+# Lab 03: Counting features in a GFF3 annotation
 
-**BINF 6112 / BINF 8112 — Programming II · Fall 2026**
-**Thu, Sep 3, 2026 · Mini-Project 03 · in-person, 5:30–6:45 PM**
+**Course context:** BINF 6112 / BINF 8112, Programming II  
+**Topic:** Genome annotations, text parsing, and counters
 
-Genome annotations arrive as GFF3 files, and a first question is always "what is in here?" In this lab you translate a short pseudocode plan into a Python script that counts how many features of each type (gene, mRNA, exon, CDS) an annotation contains.
+## Overview
 
-This is designed to take **about 30 minutes**, done **in person** during the lab
-session, using this week's material (Class 06: Pseudocode \& Flowcharts).
+GFF3 is a tab-delimited format for genomic features such as genes, transcripts, exons, and coding sequences. Each feature row has nine columns, and column 3 identifies the feature type. This script counts each feature type and reports the totals in sorted order.
 
-## Where this goes
+## Contents
 
-Add a `Lab_03/` subdirectory to your **private** GitHub/GitLab lab repository (created
-in Lab 01) and work there. **Windows users: work inside WSL.** Commit as you go:
-`git add -A && git commit -m "Lab_03"`.
+- `gff_count.py`: GFF3 feature-counting script.
+- `data/annotations.gff3`: sample annotation.
+- `expected_output.txt`: reference output.
 
-## What is in this folder
+## Requirements
 
-- `data/annotations.gff3` — the GFF3 annotation to summarize.
-- `gff_count.py` — **the template you complete**, containing the pseudocode and `# TODO` lines.
-- `expected_output.txt` — what your finished program should print.
-- `Lab_03.pdf` — the slides used to introduce the activity.
-- `README.md` — this file.
+Python 3.10 or later. Uses the standard library, including `collections.Counter`.
 
-## The task
+## Run
 
-A GFF3 file has one feature per line, tab-separated; column 3 is the feature type. Following the pseudocode in the template, complete `gff_count.py` so it prints each **feature type and its count**, sorted, one per line.
-
-```
-pseudocode:
-  count = empty counter
-  for each non-comment line:
-      type = column 3 (index 2)
-      count[type] += 1
-  print each type and count, sorted
-```
-
-Run it from the terminal:
+From this directory:
 
 ```bash
-python3 gff_count.py data/annotations.gff3
+`python3 gff_count.py data/annotations.gff3`
 ```
 
-Your output should match `expected_output.txt`:
+## Expected output
 
+```text
+CDS\t2
+exon\t3
+gene\t2
+mRNA\t2
 ```
-CDS	2
-exon	3
-gene	2
-mRNA	2
-```
 
-## Tips
+Compare the program's standard output with `expected_output.txt` where applicable.
 
-- Lines starting with `#` are comments — skip them (and blank lines).
-- `line.rstrip('\n').split('\t')` splits a GFF row into its 9 columns.
-- `collections.Counter` makes counting one line: `counts[type] += 1`.
-- Translate the pseudocode literally, one step at a time (Class 06).
+## Method
 
-## Stretch goals (optional)
+Skips blank lines and comment lines beginning with #, splits each remaining row on tabs, reads the feature type from zero-based index 2, and increments a counter. Feature types are printed alphabetically.
 
-- Also report the **total number of features**.
-- Report the **longest feature** of each type (end − start + 1, columns 4–5).
-- Count features per **chromosome** (column 1) as well.
+## Optional extensions and additional tests
 
-## How to submit
+- Report the total number of features.
+- Calculate the longest feature of each type from its start and end coordinates.
+- Count features by chromosome.
 
-- Keep your work in your **private repo**, in the `Lab_03/` subdirectory.
-- **On Canvas:** compress the `Lab_03/` directory as a `.zip` and upload it.
-- Keep your repository — you may be asked to show your GitLab/GitHub work at the end of
-  the term to help with your final grade.
+## Data, reproducibility, and limitations
 
-## How this lab is graded
+The data included in this folder: **annotations.gff3**.
 
-Grading uses the **course rubric** (`Private_Documents/rubrics.xlsx`). Each criterion is
-scored **Exemplary (4) · Proficient (3) · Needs Improvement (2) · Unsatisfactory (1) · Fail (0)**. This lab is assessed on the criteria below; the others are marked
-N/A and do not count toward this lab's percentage.
+The parser expects tab-separated GFF3 rows and uses the third field as the feature type. The sample annotation is provided for reproducible testing.
 
-| Criterion (SLO) | What is being observed here |
-| --- | --- |
-| **Problem-Solving Approach** (SLO 1) | Does your code follow the pseudocode plan and pick the correct column (index 2)? |
-| **Code/Pseudocode Quality** (SLO 1) | Is the translation from pseudocode to code clean and faithful? |
-| **Correctness or Functionality** (SLO 2) | Does it run and match `expected_output.txt` (counts and sorting)? |
-| **Documentation** (SLO 3) | Are the parsing steps briefly commented? |
+## Citation and reuse
 
-**How to earn points**
+For the original code in this lab, cite **Shanthi Pillai, BINF 6112 Bioinformatics Programming Labs** and link to https://github.com/spillai05/BINF6112_Labs. The repository-level `CITATION.cff` contains citation metadata; see the repository-level `LICENSE` for software licensing.
 
-- **Exemplary / Proficient:** the script faithfully implements the pseudocode, skips comment lines, uses the correct column, and prints the sorted counts matching the expected output.
+Sample data, course materials, and other third-party content may have separate owners or reuse terms. The repository license does not override those terms.
 
-**How to lose points**
+## Reproducibility
 
-- **Needs Improvement:** the wrong column is used, comment lines are not skipped, or the output is not sorted as specified.
-- **Unsatisfactory:** the script does not run, or counts are largely incorrect.
-- **Fail:** nothing is delivered, or the submission does not match the assignment.
-
-
+Run the command from the lab directory so the relative paths resolve. Compare the result with the included `expected_output.txt` when provided.
