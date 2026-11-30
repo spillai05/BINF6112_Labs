@@ -2,7 +2,8 @@
 """Make a volcano plot from an expression table and save it as volcano.png.
 Run: python3 volcano.py data/expression.csv
 """
-import sys, os
+import sys
+import os
 import argparse
 import pandas as pd
 import matplotlib
@@ -23,16 +24,15 @@ def main(path):
     # Scatter the non-significant points df.loc[~sig, "log2fc"] vs df.loc[~sig, "neglog10p"]
     #       in color "grey" with label "ns"
     ax.scatter(df.loc[~sig, "log2fc"], df.loc[~sig, "neglog10p"], color="grey", label="ns")
-    # Scatter the significant points df.loc[sig, "log2fc"] vs df.loc[sig, "neglog10p"]
-    #       in color "crimson" with label "significant"
+    # Highlight genes with adjusted p-values below 0.05 in crimson.
     ax.scatter(df.loc[sig, 'log2fc'], df.loc[sig, 'neglog10p'],
                     color='crimson', label='significant')
 
     # Stretch goal 1: Title & horizontal significance threshold (-log10(0.05) ≈ 1.301)
     ax.set_title("Volcano Plot")
-    ax.axhline(1.301, color="black", linestyle="--")
+    ax.axhline(1.301, color="black", linestyle="--", label="p = 0.05")
     
-    # Set the x-axis label to "log2 fold change"  (ax.set_xlabel(...))
+    # Label the x-axis to show the log2 fold change.
     ax.set_xlabel('log2 fold change')
     ax.set_ylabel("-log10(p)")
     ax.legend()
