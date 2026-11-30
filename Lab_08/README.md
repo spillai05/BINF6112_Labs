@@ -1,90 +1,64 @@
-# Lab 08 — A pdb_tools Module for Protein Structures
+# Lab 08: Building a Python module for PDB structures
 
-**BINF 6112 / BINF 8112 — Programming II · Fall 2026**
-**Thu, Oct 8, 2026 · Mini-Project 08 · in-person, 5:30–6:45 PM**
+**Course context:** BINF 6112 / BINF 8112, Programming II  
+**Topic:** Python modules and protein structure files
 
-Structural data comes as PDB files. In this lab you build a small, reusable **module** (`pdb_tools`) that summarizes a structure — how many atoms, chains, and residues — and a `main.py` that uses it. Organizing code into a module is the point.
+## Overview
 
-This is designed to take **about 30 minutes**, done **in person** during the lab
-session, using this week's material (Class 16: Modules \& Packages).
+This exercise separates reusable protein-structure functions into `pdb_tools.py` and calls them from `main.py`. The program reports atom-record count, number of distinct chains, and number of distinct residues in a PDB-like input file.
 
-## Where this goes
+## Contents
 
-Add a `Lab_08/` subdirectory to your **private** GitHub/GitLab lab repository (created
-in Lab 01) and work there. **Windows users: work inside WSL.** Commit as you go:
-`git add -A && git commit -m "Lab_08"`.
+- `pdb_tools.py`: reusable atom-record and counting functions.
+- `main.py`: command-line driver that imports `pdb_tools`.
+- `data/structure.pdb`: sample structure.
+- `expected_output.txt`: reference output.
+- `ai_disclosure_document.md`: AI-use disclosure record.
 
-## What is in this folder
+## Requirements
 
-- `data/structure.pdb` — a small protein structure (ATOM records).
-- `pdb_tools.py` — **the module template you complete** (three functions).
-- `main.py` — the driver script (given) that imports and uses `pdb_tools`.
-- `expected_output.txt` — what your finished program should print.
-- `Lab_08.pdf` — the slides used to introduce the activity.
-- `README.md` — this file.
+Python 3.10 or later. Uses Python standard-library modules (`os`, `sys`, and `argparse`).
 
-## The task
+## Run
 
-Complete the three functions in the **`pdb_tools`** module so that `main.py` reports the number of **atoms**, **chains**, and **residues** in a PDB structure.
-
-- An `ATOM` line's fields (after `line.split()`) are: chain ID at index 4, residue number at index 5.
-- `main.py` is already written and imports your module.
-
-Run it from the terminal:
+From this directory:
 
 ```bash
-python3 main.py data/structure.pdb
+`python3 main.py data/structure.pdb`
 ```
 
-Your output should match `expected_output.txt`:
+## Expected output
 
-```
+```text
 atoms: 7
 chains: 2
 residues: 3
 ```
 
-## Tips
+Compare the program's standard output with `expected_output.txt` where applicable.
 
-- Reuse the provided `atom_records(path)` generator in all three functions.
-- Distinct things → use a `set`: `{fields[4] for fields in atom_records(path)}`.
-- A residue is identified by its `(chain, resSeq)` pair.
-- Keep `pdb_tools.py` and `main.py` in the same folder so the import works.
+## Method
 
-## Stretch goals (optional)
+The shared `atom_records(path)` generator yields parsed ATOM rows. The counting functions count all atom records, distinct chain IDs at field index 4, and distinct (chain ID, residue number) pairs at indices 4 and 5. Keep `main.py` and `pdb_tools.py` in the same folder so the import resolves.
 
-- Add a `residue_names(path)` function returning the set of 3-letter residue names.
-- Parse by fixed columns (the real PDB way) instead of `split()`.
-- Add an `if __name__ == '__main__'` self-test to `pdb_tools.py`.
+## Optional extensions and additional tests
 
-## How to submit
+- Add a function returning distinct three-letter residue names.
+- Parse standard PDB fixed-width columns rather than whitespace-separated fields.
+- Add a module self-test.
 
-- Keep your work in your **private repo**, in the `Lab_08/` subdirectory.
-- **On Canvas:** compress the `Lab_08/` directory as a `.zip` and upload it.
-- Keep your repository — you may be asked to show your GitLab/GitHub work at the end of
-  the term to help with your final grade.
+## Data, reproducibility, and limitations
 
-## How this lab is graded
+The data included in this folder: **structure.pdb**.
 
-Grading uses the **course rubric** (`Private_Documents/rubrics.xlsx`). Each criterion is
-scored **Exemplary (4) · Proficient (3) · Needs Improvement (2) · Unsatisfactory (1) · Fail (0)**. This lab is assessed on the criteria below; the others are marked
-N/A and do not count toward this lab's percentage.
+The sample file is whitespace-separated for simplicity. Standard PDB files use fixed-width columns, so this parser should not be treated as a general-purpose PDB parser. The disclosure file records AI assistance.
 
-| Criterion (SLO) | What is being observed here |
-| --- | --- |
-| **Code/Pseudocode Quality** (SLO 1) | Is the module cleanly organized, reusing the shared generator? |
-| **Correctness or Functionality** (SLO 2) | Does `main.py` run and match `expected_output.txt`? |
-| **Problem-Solving Approach** (SLO 1) | Are sets used correctly to count DISTINCT chains and residues? |
-| **Documentation** (SLO 3) | Is the module documented (docstring, clear function names)? |
+## Citation and reuse
 
-**How to earn points**
+For the original code in this lab, cite **Shanthi Pillai, BINF 6112 Bioinformatics Programming Labs** and link to https://github.com/spillai05/BINF6112_Labs. The repository-level `CITATION.cff` contains citation metadata; see the repository-level `LICENSE` for software licensing.
 
-- **Exemplary / Proficient:** the three functions are correct, reuse the shared generator, and `main.py` prints the right atom/chain/residue counts.
+Sample data, course materials, and other third-party content may have separate owners or reuse terms. The repository license does not override those terms.
 
-**How to lose points**
+## Reproducibility
 
-- **Needs Improvement:** distinct counting is wrong (e.g. counts all lines instead of unique chains), or the functions duplicate parsing logic instead of reusing the generator.
-- **Unsatisfactory:** the module does not import/run, or the counts are largely incorrect.
-- **Fail:** nothing is delivered, or the submission does not match the assignment.
-
-
+Run the command from the lab directory so relative paths resolve. Compare the result with the included `expected_output.txt` when provided.
