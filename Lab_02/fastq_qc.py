@@ -5,9 +5,14 @@ A FASTQ record is four lines: @id, sequence, '+', quality. A Phred quality score
 is ord(char) - 33.
 """
 import sys
-
+import os
 
 def main(path):
+    
+    # Validating file path
+    if not os.path.isfile(path):
+        sys.exit(f"Error: File '{path}' does not exist.")
+    
     n = 0
     total_len = 0
     total_qual = 0
@@ -33,6 +38,10 @@ def main(path):
             #add len(qual) to total_qbases
             total_qbases += len(qual) # incremented total_qbases with the length of quality
     print(f"reads: {n}")
+    
+    if n == 0:
+        sys.exit("Error: No FASTQ reads found.")
+    
     # print "mean read length: X" with X = total_len / n, one decimal
     mean_len = total_len / n # computed mean read length
     print(f"mean read length: {mean_len:.1f}") # printed using f string
