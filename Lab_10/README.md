@@ -1,40 +1,35 @@
-# Lab 10 — Nucleotide Composition with NumPy
+# Lab 10: Nucleotide composition with NumPy
 
-**BINF 6112 / BINF 8112 — Programming II · Fall 2026**
-**Thu, Oct 22, 2026 · Mini-Project 10 · in-person, 5:30–6:45 PM**
+**Course context:** BINF 6112 / BINF 8112, Programming II  
+**Topic:** NumPy arrays, sequence composition, and input validation
 
-How is a set of sequences composed? In this lab you use NumPy to count each nucleotide across all sequences of a FASTA and compute the overall GC fraction — vectorized, with no per-base Python loop.
+## Overview
 
-This is designed to take **about 30 minutes**, done **in person** during the lab
-session, using this week's material (Class 19: NumPy I).
+This exercise calculates A, C, G, and T counts and the overall GC fraction across sequences in a FASTA file. The parser converts RNA U to DNA T, checks identifiers and IUPAC symbols, and excludes ambiguous symbols from the four-base composition calculation.
 
-## Where this goes
+## Contents
 
-Add a `Lab_10/` subdirectory to your **private** GitHub/GitLab lab repository (created
-in Lab 01) and work there. **Windows users: work inside WSL.** Commit as you go:
-`git add -A && git commit -m "Lab_10"`.
+- `composition.py`: FASTA reader, validation, and NumPy calculations.
+- `data/sequences.fasta`: primary sample FASTA.
+- Additional FASTA files test duplicate IDs, empty records, missing headers, invalid characters, gaps, protein sequences, and other edge cases.
+- `expected_output.txt`: reference output.
+- `ai_disclosure_statement.txt`: AI-use disclosure record.
 
-## What is in this folder
+## Requirements
 
-- `data/sequences.fasta` — the FASTA whose composition you summarize.
-- `composition.py` — **the template you complete** (fill the NumPy `# TODO`s).
-- `expected_output.txt` — what your finished program should print.
-- `Lab_10.pdf` — the slides used to introduce the activity.
-- `README.md` — this file.
+Python 3.10 or later and NumPy. Install with `python3 -m pip install numpy`.
 
-## The task
+## Run
 
-Complete `composition.py` so that, given a FASTA file, it prints the **count of each base** (A, C, G, T) across all sequences and the overall **GC fraction**, using NumPy operations on an array of the bases.
-
-Run it from the terminal:
+From this directory:
 
 ```bash
-python3 composition.py data/sequences.fasta
+`python3 composition.py --input data/sequences.fasta` or `python3 composition.py -i data/sequences.fasta`
 ```
 
-Your output should match `expected_output.txt`:
+## Expected output
 
-```
+```text
 A: 2
 C: 6
 G: 6
@@ -42,47 +37,28 @@ T: 2
 GC fraction: 0.75
 ```
 
-## Tips
+Compare the program's standard output with `expected_output.txt` where applicable.
 
-- `arr = np.array(list_of_bases)` gives an array you can compare elementwise.
-- `np.sum(arr == 'A')` counts the A's (wrap in `int(...)` for a clean print).
-- `np.isin(arr, ['G','C']).mean()` is the GC fraction in one vectorized call.
-- The `read_bases` helper is provided — you only fill in the NumPy parts.
+## Method
 
-## Stretch goals (optional)
+Reads sequence characters while skipping FASTA headers, converts U to T, validates IUPAC symbols and duplicate identifiers, and builds a NumPy array. It then filters to A/C/G/T and uses vectorized comparisons to calculate base counts and GC fraction.
 
-- Report the composition as **percentages**.
-- Use `np.unique(arr, return_counts=True)` to count all bases at once.
-- Flag any non-ACGT characters (e.g. `N`).
+## Optional extensions and additional tests
 
-## How to submit
+Use the additional FASTA files in `data/` to test duplicate IDs, empty sequences, missing headers, invalid characters, gaps, protein sequences, and malformed records. Try reporting composition as percentages or using `numpy.unique`.
 
-- Keep your work in your **private repo**, in the `Lab_10/` subdirectory.
-- **On Canvas:** compress the `Lab_10/` directory as a `.zip` and upload it.
-- Keep your repository — you may be asked to show your GitLab/GitHub work at the end of
-  the term to help with your final grade.
+## Data, reproducibility, and limitations
 
-## How this lab is graded
+The data included in this folder: **sequences.fasta and edge-case FASTA files**.
 
-Grading uses the **course rubric** (`Private_Documents/rubrics.xlsx`). Each criterion is
-scored **Exemplary (4) · Proficient (3) · Needs Improvement (2) · Unsatisfactory (1) · Fail (0)**. This lab is assessed on the criteria below; the others are marked
-N/A and do not count toward this lab's percentage.
+Ambiguous IUPAC symbols are excluded from the A/C/G/T counts and GC fraction; the program warns when such symbols are excluded. The denominator is therefore the number of valid A/C/G/T bases, not the total number of characters in the input.
 
-| Criterion (SLO) | What is being observed here |
-| --- | --- |
-| **Problem-Solving Approach** (SLO 1) | Do you use vectorized NumPy operations rather than a per-base Python loop? |
-| **Correctness or Functionality** (SLO 2) | Does it run and match `expected_output.txt`? |
-| **Code Efficiency or Optimization** (SLO 2) | Is the counting done with array operations (efficient), not manual iteration? |
-| **Documentation** (SLO 3) | Is the code readable, with the NumPy steps clear? |
+## Citation and reuse
 
-**How to earn points**
+For the original code in this lab, cite **Shanthi Pillai, BINF 6112 Bioinformatics Programming Labs** and link to https://github.com/spillai05/BINF6112_Labs. The repository-level `CITATION.cff` contains citation metadata; see the repository-level `LICENSE` for software licensing.
 
-- **Exemplary / Proficient:** base counts and GC fraction are computed with vectorized NumPy operations and match the expected output.
+Sample data, course materials, and other third-party content may have separate owners or reuse terms. The repository license does not override those terms.
 
-**How to lose points**
+## Reproducibility
 
-- **Needs Improvement:** a per-base Python loop is used where a vectorized operation was asked for, or a count is wrong.
-- **Unsatisfactory:** the script does not run, or the composition is largely incorrect.
-- **Fail:** nothing is delivered, or the submission does not match the assignment.
-
-
+Run the command from the lab directory so relative paths resolve. Compare the result with the included `expected_output.txt` when provided.
