@@ -1,90 +1,62 @@
-# Lab 14 — A Volcano Plot with Matplotlib
+# Lab 14: Creating a differential-expression volcano plot
 
-**BINF 6112 / BINF 8112 — Programming II · Fall 2026**
-**Thu, Nov 19, 2026 · Mini-Project 14 · in-person, 5:30–6:45 PM**
+**Course context:** BINF 6112 / BINF 8112, Programming II  
+**Topic:** Differential-expression tables and scientific visualization
 
-A figure is how an analysis speaks. In this capstone lab you read a differential-expression table and produce a labeled volcano plot, coloring the significant genes and saving the figure as a PNG — the whole data-to-figure pipeline in one short script.
+## Overview
 
-This is designed to take **about 30 minutes**, done **in person** during the lab
-session, using this week's material (Class 27: Matplotlib \& the Capstone).
+A volcano plot displays log2 fold change against a transformed p-value to help explore differential-expression results. This script reads a CSV table, distinguishes significant genes using adjusted p-values, labels the axes, saves a PNG figure, and prints the number of significant genes.
 
-## Where this goes
+## Contents
 
-Add a `Lab_14/` subdirectory to your **private** GitHub/GitLab lab repository (created
-in Lab 01) and work there. **Windows users: work inside WSL.** Commit as you go:
-`git add -A && git commit -m "Lab_14"`.
+- `volcano.py`: pandas and Matplotlib plotting script.
+- `data/expression.csv`: sample differential-expression table.
+- `expected_output.txt`: reference terminal output.
+- `volcano.png`: example plot included in the repository.
 
-## What is in this folder
+## Requirements
 
-- `data/expression.csv` — the expression table (gene, log2fc, neglog10p, padj).
-- `volcano.py` — **the template you complete** (finish the plotting `# TODO`s).
-- `expected_output.txt` — what your finished program should print.
-- `Lab_14.pdf` — the slides used to introduce the activity.
-- `README.md` — this file.
+Python 3.10 or later, pandas, and Matplotlib. Install with `python3 -m pip install pandas matplotlib`.
 
-## The task
+## Run
 
-Complete `volcano.py` so that, given the expression table, it:
-
-1. colors the **significant genes** (padj < 0.05) differently from the rest,
-2. **labels the axes** (x = log2 fold change, y = -log10(p)),
-3. **saves** the figure as `volcano.png`, and
-4. prints how many genes were significant.
-
-Run it from the terminal:
+From this directory:
 
 ```bash
-python3 volcano.py data/expression.csv
+`python3 volcano.py data/expression.csv`
 ```
 
-Your output should match `expected_output.txt`:
+## Expected output
 
-```
+```text
 significant genes: 2
 saved volcano.png
 ```
 
-## Tips
+Compare the program's standard output with `expected_output.txt` where applicable.
 
-- A boolean mask `sig = df['padj'] < 0.05` selects the significant genes; `~sig` selects the rest.
-- Two `ax.scatter(...)` calls (grey for ns, crimson for significant) make the coloring.
-- Always label axes: `ax.set_xlabel(...)`, `ax.set_ylabel(...)`.
-- `fig.savefig('volcano.png', dpi=150)` writes the file; open it to check your work.
+## Method
 
-## Stretch goals (optional)
+The x-axis uses `log2fc` and the y-axis uses the supplied `neglog10p` column. Genes are classified as significant when `padj < 0.05`. The plot separates significant and non-significant points, labels both axes, adds a legend and a horizontal reference at approximately -log10(0.05) = 1.301, and saves `volcano.png` at 300 dpi.
 
-- Add a **title** and a horizontal line at the significance threshold.
-- Label the most significant gene with `ax.annotate`.
-- Save at 300 dpi and try a colorblind-friendly palette.
+## Optional extensions and additional tests
 
-## How to submit
+- Annotate selected genes.
+- Try colorblind-friendly palettes.
+- Adjust figure resolution or add other statistical reference lines.
 
-- Keep your work in your **private repo**, in the `Lab_14/` subdirectory.
-- **On Canvas:** compress the `Lab_14/` directory as a `.zip` and upload it.
-- Keep your repository — you may be asked to show your GitLab/GitHub work at the end of
-  the term to help with your final grade.
+## Data, reproducibility, and limitations
 
-## How this lab is graded
+The data included in this folder: **expression.csv**.
 
-Grading uses the **course rubric** (`Private_Documents/rubrics.xlsx`). Each criterion is
-scored **Exemplary (4) · Proficient (3) · Needs Improvement (2) · Unsatisfactory (1) · Fail (0)**. This lab is assessed on the criteria below; the others are marked
-N/A and do not count toward this lab's percentage.
+The significance classification uses adjusted p-values (`padj`), while the plotted y-coordinate is the supplied `neglog10p` column. A volcano plot is a visualization aid and should be interpreted with study design, effect size, multiple-testing correction, and biological context.
 
-| Criterion (SLO) | What is being observed here |
-| --- | --- |
-| **Correctness or Functionality** (SLO 2) | Does it run, save `volcano.png`, and report the right number of significant genes? |
-| **Code/Pseudocode Quality** (SLO 1) | Is the plotting code clean (masks, two scatter calls, labels)? |
-| **Documentation** (SLO 3) | Are the axes labeled and a legend present (an honest, readable figure)? |
-| **Problem-Solving Approach** (SLO 1) | Is the significant/non-significant split done with a boolean mask? |
+## Citation and reuse
 
-**How to earn points**
+For the original code in this lab, cite **Shanthi Pillai, BINF 6112 Bioinformatics Programming Labs** and link to https://github.com/spillai05/BINF6112_Labs. The repository-level `CITATION.cff` contains citation metadata; see the repository-level `LICENSE` for software licensing.
 
-- **Exemplary / Proficient:** the script runs, colors significant genes correctly, labels both axes, saves the PNG, and reports the right count. A clear, honest figure earns the Documentation criterion.
+Sample data, course materials, and other third-party content may have separate owners or reuse terms. The repository license does not override those terms.
 
-**How to lose points**
+## Reproducibility
 
-- **Needs Improvement:** axes are unlabeled, the significance split is wrong, or the figure is not saved.
-- **Unsatisfactory:** the script does not run, or no figure is produced.
-- **Fail:** nothing is delivered, or the submission does not match the assignment.
-
-> The student's deliverable includes `volcano.png`. Open it: significant points should stand out and both axes should be labeled.
+Run the command from the lab directory so relative paths resolve. Compare the result with the included `expected_output.txt` when provided.
