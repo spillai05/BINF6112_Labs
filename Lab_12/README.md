@@ -1,86 +1,64 @@
-# Lab 12 — Filtering BLAST Results with pandas
+# Lab 12: Filtering BLAST results with pandas
 
-**BINF 6112 / BINF 8112 — Programming II · Fall 2026**
-**Thu, Nov 5, 2026 · Mini-Project 12 · in-person, 5:30–6:45 PM**
+**Course context:** BINF 6112 / BINF 8112, Programming II  
+**Topic:** Sequence similarity results and tabular data processing
 
-BLAST searches produce tabular output, and you routinely filter it down to the significant, best hits. In this lab you use pandas to read a BLAST table, keep the significant hits, and report the best hit per query.
+## Overview
 
-This is designed to take **about 30 minutes**, done **in person** during the lab
-session, using this week's material (Class 23: pandas II).
+BLAST reports local sequence similarities between query and subject sequences. This exercise reads a tab-separated table, counts hits below an E-value threshold, applies a percent-identity threshold, and selects the lowest-E-value hit for each query.
 
-## Where this goes
+## Contents
 
-Add a `Lab_12/` subdirectory to your **private** GitHub/GitLab lab repository (created
-in Lab 01) and work there. **Windows users: work inside WSL.** Commit as you go:
-`git add -A && git commit -m "Lab_12"`.
+- `blast_filter.py`: pandas-based BLAST filter.
+- `data/blast.tsv`: sample tab-separated BLAST results.
+- `expected_output.txt`: reference standard-output text.
+- `best_hits.csv`: example generated result included in the folder.
+- `ai_use_disclosure (1).txt`: AI-use disclosure record.
 
-## What is in this folder
+## Requirements
 
-- `data/blast.tsv` — tab-separated BLAST hits (query, subject, evalue, pident).
-- `blast_filter.py` — **the template you complete** (fill the pandas `# TODO`s).
-- `expected_output.txt` — what your finished program should print.
-- `Lab_12.pdf` — the slides used to introduce the activity.
-- `README.md` — this file.
+Python 3.10 or later and pandas. Install with `python3 -m pip install pandas`.
 
-## The task
+## Run
 
-Complete `blast_filter.py` so that, given a BLAST tabular file (columns: query, subject, evalue, pident), it prints the **number of significant hits** (E-value < 1e-5) and the **best hit per query** (the one with the lowest E-value).
-
-Run it from the terminal:
+From this directory:
 
 ```bash
-python3 blast_filter.py data/blast.tsv
+`python3 blast_filter.py data/blast.tsv`
 ```
 
-Your output should match `expected_output.txt`:
+## Expected output
 
-```
+```text
 significant hits: 2
 q1 -> hitA
 q2 -> hitC
 ```
 
-## Tips
+Compare the program's standard output with `expected_output.txt` where applicable.
 
-- `pd.read_csv(path, sep='\t', names=cols)` reads a headerless TSV.
-- Filter with a boolean mask: `hits[hits['evalue'] < 1e-5]`.
-- Best hit per query: `sig.sort_values('evalue').groupby('query').first()`.
-- A lower E-value is more significant.
+## Method
 
-## Stretch goals (optional)
+The input columns are query, subject, E-value, and percent identity. A hit is counted as significant when E-value < 1e-5. The best-hit table is then restricted to percent identity >= 80, sorted by E-value, and grouped by query to select the lowest-E-value hit. The script writes `best_hits.csv` and reports the distinct-query count to standard error.
 
-- Also require **percent identity** ≥ 80.
-- Write the best hits to a new CSV with `to_csv`.
-- Report how many distinct queries had at least one significant hit.
+## Optional extensions and additional tests
 
-## How to submit
+- Change thresholds and compare the selected hits.
+- Export additional summary columns.
+- Report the number of distinct queries with at least one significant hit.
 
-- Keep your work in your **private repo**, in the `Lab_12/` subdirectory.
-- **On Canvas:** compress the `Lab_12/` directory as a `.zip` and upload it.
-- Keep your repository — you may be asked to show your GitLab/GitHub work at the end of
-  the term to help with your final grade.
+## Data, reproducibility, and limitations
 
-## How this lab is graded
+The data included in this folder: **blast.tsv**.
 
-Grading uses the **course rubric** (`Private_Documents/rubrics.xlsx`). Each criterion is
-scored **Exemplary (4) · Proficient (3) · Needs Improvement (2) · Unsatisfactory (1) · Fail (0)**. This lab is assessed on the criteria below; the others are marked
-N/A and do not count toward this lab's percentage.
+The printed significant-hit count is calculated before the percent-identity filter; best hits are selected after both filters. E-values depend on the original search database and settings. The included table is a teaching example, not a complete homology assessment.
 
-| Criterion (SLO) | What is being observed here |
-| --- | --- |
-| **Correctness or Functionality** (SLO 2) | Does it run and match `expected_output.txt` (significant count and best hits)? |
-| **Problem-Solving Approach** (SLO 1) | Is filtering + sort + groupby used correctly to get the best hit per query? |
-| **Code/Pseudocode Quality** (SLO 1) | Is the pandas pipeline clean and readable? |
-| **Documentation** (SLO 3) | Are the steps clear (what the filter and groupby do)? |
+## Citation and reuse
 
-**How to earn points**
+For the original code in this lab, cite **Shanthi Pillai, BINF 6112 Bioinformatics Programming Labs** and link to https://github.com/spillai05/BINF6112_Labs. The repository-level `CITATION.cff` contains citation metadata; see the repository-level `LICENSE` for software licensing.
 
-- **Exemplary / Proficient:** the table is read with the right separator and columns, significant hits are filtered, and the best hit per query is found via sort + groupby, matching the expected output.
+Sample data, course materials, and other third-party content may have separate owners or reuse terms. The repository license does not override those terms.
 
-**How to lose points**
+## Reproducibility
 
-- **Needs Improvement:** the E-value threshold is applied incorrectly, or the best hit per query is not taken (e.g. first row rather than lowest E-value).
-- **Unsatisfactory:** the script does not run, or the results are largely incorrect.
-- **Fail:** nothing is delivered, or the submission does not match the assignment.
-
-
+Run the command from the lab directory so relative paths resolve. Compare the result with the included `expected_output.txt` when provided.
