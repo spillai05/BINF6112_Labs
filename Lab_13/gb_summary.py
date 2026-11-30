@@ -28,14 +28,14 @@ def main(gb_path, tree_path):
     # organism = record.annotations.get("organism", "unknown")
     organism = record.annotations.get("organism", "unknown")
     
-    # cds = list of features whose .type == "CDS"
+    # Extract all coding sequence (CDS) features from the GenBank record.
     cds = [feature for feature in record.features if feature.type == "CDS"]
     print(f"organism: {organism}")
     print(f"CDS features: {len(cds)}")
     
     tree = Phylo.read(tree_path, "nexus")
     
-    # taxa = number of tips in the tree (tree.count_terminals())
+    # Count the terminal tips (taxa) in the Nexus tree.
     taxa = tree.count_terminals()
     print(f"tree taxa: {taxa}")
 
