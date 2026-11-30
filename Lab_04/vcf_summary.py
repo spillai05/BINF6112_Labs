@@ -11,6 +11,8 @@ VCF files make it easy for scientists to see single nucleotide polymorphisms (SN
     and other structural variations when comparing DNA sequences.
 """
 import sys
+import os
+import argparse
 from collections import Counter
 
 
@@ -92,6 +94,7 @@ def validate_file(path):
 
 
 def main(path):
+    validate_file(path)
     test_classify() # validate the helper before using it
     snps = indels = 0
     per_chrom = Counter()
