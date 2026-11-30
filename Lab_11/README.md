@@ -1,88 +1,62 @@
-# Lab 11 — Alignment Conservation with NumPy
+# Lab 11: Alignment conservation with NumPy
 
-**BINF 6112 / BINF 8112 — Programming II · Fall 2026**
-**Thu, Oct 29, 2026 · Mini-Project 11 · in-person, 5:30–6:45 PM**
+**Course context:** BINF 6112 / BINF 8112, Programming II  
+**Topic:** Multiple sequence alignments and NumPy axis operations
 
-A multiple sequence alignment is a matrix of characters, and per-column statistics reveal which positions are conserved and which vary. In this lab you read a PHYLIP alignment into a NumPy matrix and compute column conservation with axis operations.
+## Overview
 
-This is designed to take **about 30 minutes**, done **in person** during the lab
-session, using this week's material (Class 21: NumPy II).
+A multiple sequence alignment arranges homologous sequence positions into columns. This exercise reads a relaxed PHYLIP alignment into a NumPy matrix and identifies columns that are fully conserved or variable.
 
-## Where this goes
+## Contents
 
-Add a `Lab_11/` subdirectory to your **private** GitHub/GitLab lab repository (created
-in Lab 01) and work there. **Windows users: work inside WSL.** Commit as you go:
-`git add -A && git commit -m "Lab_11"`.
+- `conservation.py`: PHYLIP reader and conservation calculation.
+- `data/alignment.phy`: sample relaxed PHYLIP alignment.
+- `expected_output.txt`: reference output.
 
-## What is in this folder
+## Requirements
 
-- `data/alignment.phy` — a relaxed PHYLIP alignment (header line, then name + sequence).
-- `conservation.py` — **the template you complete** (fill the NumPy axis `# TODO`s).
-- `expected_output.txt` — what your finished program should print.
-- `Lab_11.pdf` — the slides used to introduce the activity.
-- `README.md` — this file.
+Python 3.10 or later and NumPy. Install with `python3 -m pip install numpy`.
 
-## The task
+## Run
 
-Complete `conservation.py` so that, given a PHYLIP alignment, it prints the **alignment size**, the number of **fully conserved columns**, and the **1-based positions of the variable columns**.
-
-Build a matrix (rows = sequences, columns = positions) and use `axis=0` reductions.
-
-Run it from the terminal:
+From this directory:
 
 ```bash
-python3 conservation.py data/alignment.phy
+`python3 conservation.py data/alignment.phy`
 ```
 
-Your output should match `expected_output.txt`:
+## Expected output
 
-```
+```text
 alignment: 4 sequences x 8 columns
 fully conserved columns: 7
 variable columns (1-based): [8]
 ```
 
-## Tips
+Compare the program's standard output with `expected_output.txt` where applicable.
 
-- `mat == mat[0]` compares every row to the first; `.mean(axis=0)` gives a per-column fraction.
-- A column is fully conserved when its fraction is `1.0`.
-- `np.where(cons < 1.0)[0]` gives 0-based variable positions; add 1 for 1-based.
-- Remember: `axis=0` collapses rows (per-column result).
+## Method
 
-## Stretch goals (optional)
+Rows represent sequences and columns represent aligned positions. The script compares each column with the corresponding character in the first sequence and calculates the fraction of matching rows using `axis=0`. A fully conserved column has a fraction of 1.0. Variable positions are reported using 1-based indexing.
 
-- Report the **consensus** base of each column (most common).
-- Compute conservation against the column consensus rather than the first row.
-- Handle alignments with gap characters (`-`).
+## Optional extensions and additional tests
 
-## How to submit
+- Report the consensus character in each column.
+- Calculate conservation relative to the most common character in each column.
+- Define how gap characters should be handled.
 
-- Keep your work in your **private repo**, in the `Lab_11/` subdirectory.
-- **On Canvas:** compress the `Lab_11/` directory as a `.zip` and upload it.
-- Keep your repository — you may be asked to show your GitLab/GitHub work at the end of
-  the term to help with your final grade.
+## Data, reproducibility, and limitations
 
-## How this lab is graded
+The data included in this folder: **alignment.phy**.
 
-Grading uses the **course rubric** (`Private_Documents/rubrics.xlsx`). Each criterion is
-scored **Exemplary (4) · Proficient (3) · Needs Improvement (2) · Unsatisfactory (1) · Fail (0)**. This lab is assessed on the criteria below; the others are marked
-N/A and do not count toward this lab's percentage.
+In this implementation, a column is fully conserved when every sequence matches the first sequence at that position. The bundled alignment is a small reproducible example.
 
-| Criterion (SLO) | What is being observed here |
-| --- | --- |
-| **Problem-Solving Approach** (SLO 1) | Do you use the correct axis (0) for per-column statistics? |
-| **Correctness or Functionality** (SLO 2) | Does it run and match `expected_output.txt` (conserved count and variable positions)? |
-| **Code Efficiency or Optimization** (SLO 2) | Are the statistics computed with vectorized axis operations, not nested loops? |
-| **Documentation** (SLO 3) | Is the matrix/axis logic readable and briefly explained? |
+## Citation and reuse
 
-**How to earn points**
+For the original code in this lab, cite **Shanthi Pillai, BINF 6112 Bioinformatics Programming Labs** and link to https://github.com/spillai05/BINF6112_Labs. The repository-level `CITATION.cff` contains citation metadata; see the repository-level `LICENSE` for software licensing.
 
-- **Exemplary / Proficient:** the matrix is built correctly and per-column conservation uses `axis=0`, giving the right conserved count and 1-based variable positions.
+Sample data, course materials, and other third-party content may have separate owners or reuse terms. The repository license does not override those terms.
 
-**How to lose points**
+## Reproducibility
 
-- **Needs Improvement:** the wrong axis is used, or the variable positions are off by one (0- vs 1-based).
-- **Unsatisfactory:** the script does not run, or the conservation is largely incorrect.
-- **Fail:** nothing is delivered, or the submission does not match the assignment.
-
-
+Run the command from the lab directory so relative paths resolve. Compare the result with the included `expected_output.txt` when provided.
