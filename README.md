@@ -1,5 +1,7 @@
 # BINF 6112 Bioinformatics Programming Labs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24669048.svg)](https://doi.org/10.5281/zenodo.24669048)
+
 A collection of 14 programming and bioinformatics lab exercises completed for BINF 6112 / BINF 8112. The repository demonstrates practical programming workflows for working with biological sequence data, genome annotations, genetic variants, protein structures, phylogenetic trees, BLAST results, and gene-expression data.
 
 The exercises progress from shell scripting and basic Python to reusable modules, testing, NumPy-based analysis, pandas data processing, Biopython, and scientific visualization.
@@ -147,9 +149,9 @@ This repository supports reproducibility and reuse by:
 - listing external Python dependencies in machine-readable environment files;
 - tracking changes through Git and GitHub;
 - providing citation metadata in `CITATION.cff`;
-- planning a versioned archival release through Zenodo so a DOI can be assigned.
+- archiving a versioned release through Zenodo with a persistent DOI for citation and access.
 
-The repository's DOI will be added here and to `CITATION.cff` after the Zenodo archive is created. A DOI is not assigned yet.
+The archived repository version is available through Zenodo using the DOI below.
 
 ## Citation
 
@@ -157,7 +159,7 @@ Please cite this repository and credit the author when referencing or reusing th
 
 **Author:** Shanthi Pillai  
 **Repository:** https://github.com/spillai05/BINF6112_Labs  
-**DOI:** To be added after Zenodo archival.
+**DOI:** [10.5281/zenodo.24669048](https://doi.org/10.5281/zenodo.24669048)
 
 GitHub also reads the structured citation information in [`CITATION.cff`](CITATION.cff).
 
