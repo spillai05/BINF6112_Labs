@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use or reference this repository, please cite it as below."
+title: "BINF 6112 Bioinformatics Programming Labs"
+authors:
+  - family-names: Pillai
+    given-names: Shanthi
+type: software
+license: MIT
+repository-code: "https://github.com/spillai05/BINF6112_Labs"
