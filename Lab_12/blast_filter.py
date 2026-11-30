@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Filter BLAST tabular hits with pandas.
-Run: python3 blast_filter.py -i data/blast.tsv
+Run: python3 blast_filter.py data/blast.tsv
 
 BLAST -outfmt 6 is tab-separated. Here the columns are:
   query, subject, evalue, pident
@@ -28,11 +28,14 @@ def main(path):
         # hits = read the TSV with pd.read_csv (sep tab, names=cols)
         hits = pd.read_csv(file_path, sep="\t", names=cols, usecols=[0, 1, 2, 3])
 
-        # sig = rows of hits where evalue < 1e-5 and stretch goal 1: percentage identity (pident) >= 80
-        sig = hits[(hits["evalue"] < 1e-5) & (hits["pident"] >= 80)]
+        # Significant hits are rows where evalue < 1e-5
+        sig = hits[hits["evalue"] < 1e-5]
+
+        # Applying the percentage identity filter separately
+        high_identity = sig[sig["pident"] >= 80]
 
         # best = sig sorted by evalue, then groupby("query").first()
-        best = sig.sort_values("evalue").groupby("query").first()
+        best = high_identity.sort_values("evalue").groupby("query").first()
 
         print(f"significant hits: {len(sig)}")
         for query, row in best.iterrows():
@@ -49,9 +52,9 @@ def main(path):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "-i", "--input", help="Path to BLAST file", type=str, required=True
+    parser = argparse.ArgumentParser(
+    description="Filter BLAST tabular hits by e-value and percentage identity."
     )
+    parser.add_argument("input", help="Path to BLAST file", type=str)
     args = parser.parse_args()
     main(args.input)
