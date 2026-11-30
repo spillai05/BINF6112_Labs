@@ -1,7 +1,8 @@
 """tree_tools -- count the tips (leaves) of a Newick tree.
 
-LAB 09: Write tests in test_tree.py, run them, find the
-bug, and fix it here.
+This module provides functions to count the tips (leaf labels)
+in a Newick tree string, read Newick trees from an input file,
+and process trees provided through command-line arguments.
 """
 import sys
 import argparse
@@ -36,7 +37,7 @@ def get_input_path():
         Parses command-line arguments to retrieve an input path.
     """
     parser = argparse.ArgumentParser(
-        description = "Provided a Newick format",
+        description = "Count the number of tips (leaves) in a Newick tree provided through an input file.",
     )
     parser.add_argument("-t",
                         "--tree",
