@@ -1,92 +1,64 @@
-# Lab 04 — Summarizing Variants in a VCF (with AI, disclosed)
+# Lab 04: Summarizing variants in a VCF file
 
-**BINF 6112 / BINF 8112 — Programming II · Fall 2026**
-**Thu, Sep 10, 2026 · Mini-Project 04 · in-person, 5:30–6:45 PM**
+**Course context:** BINF 6112 / BINF 8112, Programming II  
+**Topic:** Variant Call Format, Python parsing, and validation
 
-Variant callers produce VCF files, and you often need a quick summary: how many SNPs versus indels, and how many variants per chromosome. In this lab you may use an AI assistant to help write the parser — but you must **disclose** that use and **validate** the code with a small test, exactly as the course policy requires.
+## Overview
 
-This is designed to take **about 30 minutes**, done **in person** during the lab
-session, using this week's material (Class 08: Generative AI in Practice).
+VCF is a tab-delimited format for representing genetic variants relative to a reference sequence. This script classifies records as SNPs or indels and reports counts by variant class and chromosome. In this exercise, a record is classified as a SNP when both REF and ALT are one character long; all other allele-length combinations are grouped as indels.
 
-## Where this goes
+## Contents
 
-Add a `Lab_04/` subdirectory to your **private** GitHub/GitLab lab repository (created
-in Lab 01) and work there. **Windows users: work inside WSL.** Commit as you go:
-`git add -A && git commit -m "Lab_04"`.
+- `vcf_summary.py`: VCF parser, classifier, and self-test.
+- `data/variants.vcf`: sample variant file.
+- `expected_output.txt`: reference output.
 
-## What is in this folder
+## Requirements
 
-- `data/variants.vcf` — the VCF file to summarize (header lines start with `#`).
-- `vcf_summary.py` — **the template you complete**, including a disclosure block and a self-test.
-- `expected_output.txt` — what your finished program should print.
-- `Lab_04.pdf` — the slides used to introduce the activity.
-- `README.md` — this file.
+Python 3.10 or later. Uses Python standard-library functionality.
 
-## The task
+## Run
 
-Complete `vcf_summary.py` so that, given a VCF file, it prints the number of **SNPs**, the number of **indels**, and the **variants per chromosome**.
-
-- A variant is a **SNP** when both REF and ALT are a single base; otherwise it is an **indel**.
-- Fill in the **AI-use disclosure** comment (or write "No AI used").
-- Complete the **`test_classify` self-test** so the code validates itself before running.
-
-Run it from the terminal:
+From this directory:
 
 ```bash
-python3 vcf_summary.py data/variants.vcf
+`python3 vcf_summary.py data/variants.vcf`
 ```
 
-Your output should match `expected_output.txt`:
+## Expected output
 
-```
+```text
 SNPs: 3
 indels: 2
 variants per chromosome:
-  chr1	3
-  chr2	2
+  chr1\t3
+  chr2\t2
 ```
 
-## Tips
+Compare the program's standard output with `expected_output.txt` where applicable.
 
-- VCF header lines start with `#` — skip them. Columns are tab-separated; CHROM is index 0, REF is index 3, ALT is index 4.
-- SNP vs indel: compare `len(ref)` and `len(alt)`.
-- If you ask an AI for help, paste only this generic problem — never real patient data.
-- Run the self-test: if `test_classify()` passes silently, your helper is correct.
+## Method
 
-## Stretch goals (optional)
+Skips VCF header lines, reads CHROM, REF, and ALT from columns 1, 4, and 5, applies the exercise's allele-length rule, and counts variants by chromosome. The `test_classify` function exercises substitutions, insertions, deletions, and edge cases.
 
-- Also count **transitions vs transversions** among the SNPs.
-- Report the mean **QUAL** (column 6) of the variants.
-- Write the summary to a CSV file as well as printing it.
+## Optional extensions and additional tests
 
-## How to submit
+- Separate transitions from transversions among SNPs.
+- Calculate mean QUAL.
+- Export the summary as CSV.
 
-- Keep your work in your **private repo**, in the `Lab_04/` subdirectory.
-- **On Canvas:** compress the `Lab_04/` directory as a `.zip` and upload it.
-- Keep your repository — you may be asked to show your GitLab/GitHub work at the end of
-  the term to help with your final grade.
+## Data, reproducibility, and limitations
 
-## How this lab is graded
+The data included in this folder: **variants.vcf**.
 
-Grading uses the **course rubric** (`Private_Documents/rubrics.xlsx`). Each criterion is
-scored **Exemplary (4) · Proficient (3) · Needs Improvement (2) · Unsatisfactory (1) · Fail (0)**. This lab is assessed on the criteria below; the others are marked
-N/A and do not count toward this lab's percentage.
+This is a simplified teaching classification, not a complete VCF variant ontology or clinical interpretation pipeline. The source includes an AI-use disclosure; keep it accurate when making further AI-assisted changes.
 
-| Criterion (SLO) | What is being observed here |
-| --- | --- |
-| **Problem-Solving Approach** (SLO 1) | Is SNP vs indel decided correctly, and are the right columns used? |
-| **Correctness or Functionality** (SLO 2) | Does it run and match `expected_output.txt`? |
-| **Error Handling or Testing** (SLO 3) | Is the `test_classify` self-test completed and passing? |
-| **Documentation** (SLO 3) | Is the AI-use disclosure filled in honestly (or 'No AI used')? |
+## Citation and reuse
 
-**How to earn points**
+For the original code in this lab, cite **Shanthi Pillai, BINF 6112 Bioinformatics Programming Labs** and link to https://github.com/spillai05/BINF6112_Labs. The repository-level `CITATION.cff` contains citation metadata; see the repository-level `LICENSE` for software licensing.
 
-- **Exemplary / Proficient:** the summary is correct, the self-test is completed and passes, and the AI-use disclosure is filled in honestly. Using AI is fine here — hiding it is not.
+Sample data, course materials, and other third-party content may have separate owners or reuse terms. The repository license does not override those terms.
 
-**How to lose points**
+## Reproducibility
 
-- **Needs Improvement:** the self-test is left incomplete, SNP/indel classification is off, or the disclosure is missing.
-- **Unsatisfactory:** the script does not run, or the classification is largely incorrect.
-- **Fail:** nothing is delivered, or the submission does not match the assignment.
-
-> This lab operationalizes the AI policy: disclosure + validation. Award the Error-Handling/Testing and Documentation criteria based on the self-test and the disclosure, not on whether AI was used.
+Run the command from the lab directory so the relative paths resolve. Compare the result with the included `expected_output.txt` when provided.
